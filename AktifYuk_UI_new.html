@@ -1,0 +1,2618 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Light Mode Overrides */
+      html:not(.dark) body {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) header {
+        background-color: rgba(255, 255, 255, 0.85) !important;
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
+      }
+      html:not(.dark) header .text-white {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .text-on-surface {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .text-on-surface-variant {
+        color: #475569 !important;
+      }
+      html:not(.dark) .text-outline {
+        color: #64748b !important;
+      }
+      html:not(.dark) .text-primary {
+        color: #4f46e5 !important;
+      }
+      html:not(.dark) #search-input::placeholder {
+        color: #64748b !important;
+      }
+      html:not(.dark) .bg-surface-container-low\/90 {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+      }
+      html:not(.dark) .bg-surface-variant\/80 {
+        background-color: #f1f5f9 !important;
+        color: #475569 !important;
+      }
+      html:not(.dark) .category-filter-btn:not(.bg-primary-container) {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0;
+        color: #475569 !important;
+      }
+      html:not(.dark) .category-filter-btn:not(.bg-primary-container):hover {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) .category-filter-btn.bg-primary-container {
+        background-color: #4f46e5 !important;
+        color: #ffffff !important;
+        border: 1px solid #4f46e5;
+      }
+
+      /* Registration Count Pill: Clean, single background pill with smooth transitions */
+      .opportunity-count-badge {
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease;
+      }
+      /* Dark Mode Badge (Default) */
+      .dark .opportunity-count-badge {
+        background-color: #1e293b;
+        color: #c3c0ff;
+        border: 1px solid rgba(195, 192, 255, 0.2);
+      }
+      /* Light Mode Badge */
+      html:not(.dark) .opportunity-count-badge {
+        background-color: #e0e7ff !important;
+        color: #4338ca !important;
+        border: 1px solid #c7d2fe !important;
+      }
+
+      html:not(.dark) .opportunity-card {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+      }
+      html:not(.dark) .opportunity-card:hover {
+        background-color: #ffffff !important;
+        border-color: #cbd5e1;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08) !important;
+      }
+      html:not(.dark) .details-panel-container > div {
+        background-color: #f8fafc !important;
+        border: 1px solid #e2e8f0;
+      }
+      html:not(.dark) .details-panel-container h3 {
+        color: #0f172a !important;
+      }
+      html:not(.dark) .details-panel-container .bg-surface-variant\/40 {
+        background-color: #e2e8f0 !important;
+        color: #334155 !important;
+      }
+      html:not(.dark) .info-toggle-btn[aria-expanded="false"] {
+        background-color: #f1f5f9 !important;
+        color: #475569 !important;
+      }
+      html:not(.dark) .info-toggle-btn[aria-expanded="true"] {
+        background-color: #e0e7ff !important;
+        color: #4f46e5 !important;
+      }
+      html:not(.dark) a[aria-label="Notify"] {
+        background-color: #f1f5f9 !important;
+        color: #475569 !important;
+        border: 1px solid #e2e8f0;
+      }
+      html:not(.dark) a[aria-label="Notify"]:hover {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) a.bg-primary {
+        background-color: #4f46e5 !important;
+        color: #ffffff !important;
+      }
+      html:not(.dark) a.bg-primary:hover {
+        background-color: #4338ca !important;
+      }
+      html:not(.dark) #empty-state-notice {
+        background-color: #ffffff !important;
+        border-color: #e2e8f0 !important;
+      }
+      html:not(.dark) #reset-filter-btn {
+        background-color: #f1f5f9 !important;
+        color: #4f46e5 !important;
+      }
+
+      /* Light Mode Sort Dropdown Styling */
+      html:not(.dark) #sort-trigger-btn {
+        background-color: #eef2ff !important;
+        border: 1px solid #c7d2fe !important;
+        color: #64748b !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0 1px 2px 0 rgba(79, 70, 229, 0.05) !important;
+      }
+      html:not(.dark) #sort-trigger-btn:hover {
+        background-color: #e0e7ff !important;
+        border-color: #a5b4fc !important;
+      }
+      html:not(.dark) #sort-trigger-btn .sort-prefix-label {
+        color: #64748b !important;
+      }
+      html:not(.dark) #sort-active-label {
+        color: #0f172a !important;
+        font-weight: 700 !important;
+      }
+      html:not(.dark) #sort-chevron-icon {
+        color: #0f172a !important;
+      }
+      html:not(.dark) #sort-menu-dropdown {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow:
+          0 10px 25px -5px rgba(15, 23, 42, 0.1),
+          0 8px 10px -6px rgba(15, 23, 42, 0.05) !important;
+      }
+      html:not(.dark) .sort-dropdown-item {
+        color: #475569 !important;
+      }
+      html:not(.dark) .sort-dropdown-item:hover {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) .sort-dropdown-item.active-sort {
+        color: #4f46e5 !important;
+        background-color: #eef2ff !important;
+        font-weight: 600 !important;
+      }
+
+      /* Light Mode Load More Button Styling */
+      html:not(.dark) #load-more-btn {
+        background-color: #eef2ff !important;
+        border: 1px solid #c7d2fe !important;
+        color: #4338ca !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0 1px 2px 0 rgba(79, 70, 229, 0.05) !important;
+        font-weight: 600 !important;
+      }
+      html:not(.dark) #load-more-btn:hover {
+        background-color: #e0e7ff !important;
+        border-color: #a5b4fc !important;
+        color: #312e81 !important;
+      }
+      html:not(.dark) #load-more-icon {
+        color: #4338ca !important;
+      }
+      html:not(.dark) #load-more-btn:hover #load-more-icon {
+        color: #312e81 !important;
+      }
+
+      /* Live Presence Pulse Indicator */
+      @keyframes pulse-subtle {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.15);
+        }
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#93000a",
+              "surface-container-high": "#24293b",
+              "on-tertiary-fixed-variant": "#920028",
+              "primary-fixed-dim": "#c3c0ff",
+              "surface-container-lowest": "#080d1e",
+              "surface-tint": "#c3c0ff",
+              "primary-container": "#4f46e5",
+              "on-error": "#690005",
+              "on-surface-variant": "#c7c4d8",
+              "on-secondary": "#002a78",
+              "on-secondary-fixed-variant": "#003ea8",
+              "surface-variant": "#2f3447",
+              "on-background": "#dde1fa",
+              "surface-container": "#1a1f30",
+              "tertiary-container": "#c20038",
+              "on-primary": "#1d00a5",
+              surface: "#0e1324",
+              "on-tertiary": "#68001a",
+              "on-primary-fixed": "#0f0069",
+              secondary: "#b4c5ff",
+              "surface-bright": "#34384b",
+              "on-error-container": "#ffdad6",
+              "surface-container-highest": "#2f3447",
+              background: "#0e1324",
+              "secondary-fixed-dim": "#b4c5ff",
+              outline: "#918fa1",
+              tertiary: "#ffb3b6",
+              primary: "#c3c0ff",
+              "surface-container-low": "#161b2c",
+              "inverse-surface": "#dde1fa",
+              "surface-dim": "#0e1324",
+              "on-secondary-container": "#cdd7ff",
+              "on-primary-container": "#dad7ff",
+              error: "#ffb4ab",
+              "inverse-on-surface": "#2b3042",
+              "secondary-container": "#0053db",
+              "on-secondary-fixed": "#00174b",
+              "inverse-primary": "#4d44e3",
+              "tertiary-fixed-dim": "#ffb3b6",
+              "on-primary-fixed-variant": "#3323cc",
+              "on-surface": "#dde1fa",
+              "tertiary-fixed": "#ffdada",
+              "secondary-fixed": "#dbe1ff",
+              "on-tertiary-container": "#ffd0d2",
+              "outline-variant": "#464555",
+              "primary-fixed": "#e2dfff",
+              "on-tertiary-fixed": "#40000c",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "margin-mobile": "1rem",
+              "space-sm": "0.5rem",
+              "space-xs": "0.25rem",
+              "gutter-mobile": "1rem",
+              "space-md": "1rem",
+              "space-lg": "1.5rem",
+              gutter: "1.5rem",
+              "space-xl": "2.5rem",
+              margin: "2rem",
+            },
+            fontFamily: {
+              "headline-lg-mobile": ["Plus Jakarta Sans"],
+              "label-md": ["Space Grotesk"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              title: ["Plus Jakarta Sans"],
+              "label-lg": ["Space Grotesk"],
+              "headline-lg": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "headline-sm": ["Plus Jakarta Sans"],
+              "label-sm": ["Space Grotesk"],
+              display: ["Plus Jakarta Sans"],
+            },
+            fontSize: {
+              "headline-lg-mobile": [
+                "1.75rem",
+                {
+                  lineHeight: "2.25rem",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-md": [
+                "0.75rem",
+                {
+                  lineHeight: "1rem",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": [
+                "1.125rem",
+                { lineHeight: "1.75rem", fontWeight: "400" },
+              ],
+              "headline-md": [
+                "1.5rem",
+                {
+                  lineHeight: "2rem",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": [
+                "0.9375rem",
+                { lineHeight: "1.5rem", fontWeight: "400" },
+              ],
+              title: ["1rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+              "label-lg": [
+                "0.875rem",
+                {
+                  lineHeight: "1.25rem",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-lg": [
+                "2.25rem",
+                {
+                  lineHeight: "2.75rem",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-sm": [
+                "0.8125rem",
+                { lineHeight: "1.25rem", fontWeight: "400" },
+              ],
+              "headline-sm": [
+                "1.25rem",
+                {
+                  lineHeight: "1.75rem",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "0.6875rem",
+                {
+                  lineHeight: "0.875rem",
+                  letterSpacing: "0.06em",
+                  fontWeight: "600",
+                },
+              ],
+              display: [
+                "3.5rem",
+                {
+                  lineHeight: "4rem",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "800",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background font-body-md text-on-surface relative min-h-screen selection:bg-primary selection:text-on-primary transition-colors duration-300"
+  >
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div
+        class="absolute -top-40 -left-40 w-[600px] h-[600px] bg-secondary-container/20 rounded-full blur-[120px]"
+      ></div>
+      <div
+        class="absolute bottom-0 -right-40 w-[550px] h-[550px] bg-tertiary-container/15 rounded-full blur-[120px]"
+      ></div>
+    </div>
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/60 backdrop-blur-2xl shadow-[0_1px_12px_rgba(0,0,0,0.25)] transition-colors duration-300"
+    >
+      <div
+        class="h-20 w-full px-margin flex items-center justify-between gap-space-lg max-w-[1440px] mx-auto"
+      >
+        <div class="flex items-center gap-space-md">
+          <div
+            class="w-9 h-9 rounded-xl bg-gradient-to-tr from-secondary-container to-primary flex items-center justify-center shadow-[0_0_20px_rgba(79,70,229,0.35)]"
+          >
+            <div
+              class="w-4 h-4 rounded-sm bg-surface-container-lowest rotate-45"
+            ></div>
+          </div>
+          <span
+            class="font-headline-sm text-headline-sm font-bold tracking-tight text-white select-none"
+            >AktifYuk</span
+          >
+        </div>
+        <!-- Minimalist Clean Pill Switch (Track & Icon Knob Only) --><button
+          aria-checked="false"
+          aria-label="Switch to Nightmode"
+          class="relative inline-flex items-center w-[60px] h-[32px] rounded-full p-[3px] cursor-pointer select-none transition-all duration-300 shadow-md group focus:outline-none focus:ring-2 focus:ring-primary/40 border overflow-hidden bg-[#ebebeb] border-black/10"
+          id="theme-toggle-btn"
+          role="switch"
+          title="Switch to Nightmode"
+          type="button"
+        >
+          <!-- Sliding Knob with dynamic Icon --><span
+            class="absolute top-[3px] left-[3px] w-[26px] h-[26px] rounded-full bg-white flex items-center justify-center shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-out z-20"
+            id="pill-knob"
+            style="transform: translateX(28px)"
+            ><span
+              class="flex items-center justify-center text-black"
+              id="pill-icon-container"
+              ><svg
+                class="w-3.5 h-3.5 text-amber-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewbox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" x2="12" y1="2" y2="4"></line>
+                <line x1="12" x2="12" y1="20" y2="22"></line>
+                <line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line>
+                <line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line>
+                <line x1="2" x2="4" y1="12" y2="12"></line>
+                <line x1="20" x2="22" y1="12" y2="12"></line>
+                <line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line>
+                <line
+                  x1="18.36"
+                  x2="19.78"
+                  y1="5.64"
+                  y2="4.22"
+                ></line></svg></span
+          ></span>
+        </button>
+      </div>
+    </header>
+    <main
+      class="relative z-10 w-full pt-20 bg-transparent min-h-[calc(100vh-280px)]"
+    >
+      <div
+        class="flex flex-col w-full relative min-h-full pb-space-xl max-w-[1440px] mx-auto"
+      >
+        <!-- Dynamic Atmospheric Auroras -->
+        <div
+          class="pointer-events-none absolute -top-24 left-1/4 -translate-x-1/2 w-[540px] h-[360px] bg-tertiary-container/20 rounded-full blur-[140px] -z-10"
+        ></div>
+        <div
+          class="pointer-events-none absolute top-10 right-1/4 translate-x-1/3 w-[620px] h-[400px] bg-secondary-container/25 rounded-full blur-[150px] -z-10"
+        ></div>
+        <!-- Hero & Discovery Command Center -->
+        <section
+          class="w-full max-w-[1040px] mx-auto px-margin-mobile sm:px-margin pt-space-lg sm:pt-space-xl flex flex-col items-center"
+        >
+          <!-- Headline & Floating 3D Accent -->
+          <div class="relative flex items-center justify-center mb-space-lg">
+            <h1
+              class="font-display text-display text-on-surface tracking-tight text-center select-none"
+            >
+              Mau ikut apa?
+            </h1>
+            <!-- Semi-translucent Stylized Megaphone Illustration -->
+            <div
+              class="absolute -top-6 -right-16 sm:-right-24 hidden xs:flex items-center pointer-events-none animate-pulse"
+            >
+              <div
+                class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-surface-container/60 backdrop-blur-xl flex items-center justify-center shadow-xl rotate-12"
+              >
+                <!-- Soundwaves & Horn Vector -->
+                <svg
+                  class="w-10 h-10 text-primary drop-shadow-[0_0_12px_rgba(195,192,255,0.4)]"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="m3 11 18-5v12L3 14v-3z"></path>
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                  <path
+                    class="text-secondary opacity-75"
+                    d="M19 8c1.5 1.2 2.5 3 2.5 5s-1 3.8-2.5 5"
+                  ></path>
+                  <path
+                    class="text-secondary opacity-40"
+                    d="M21.5 5.5C23.5 7.5 24.5 10 24.5 13s-1 5.5-3 7.5"
+                  ></path>
+                </svg>
+                <div
+                  class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-secondary shadow-[0_0_8px_#b4c5ff]"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <!-- Centered Search Box -->
+          <div class="w-full max-w-[680px] relative group">
+            <div
+              class="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 via-secondary-container/20 to-tertiary-container/10 blur-md opacity-40 group-focus-within:opacity-80 transition-opacity"
+            ></div>
+            <div
+              class="relative flex items-center w-full h-14 bg-surface-container-low/90 backdrop-blur-2xl rounded-full px-space-md shadow-xl"
+            >
+              <span
+                class="material-symbols-outlined text-outline text-[22px] ml-1"
+                >search</span
+              >
+              <input
+                class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface placeholder:text-outline/70 px-space-sm"
+                id="search-input"
+                placeholder="Cari kegiatan, organisasi, atau kata kunci..."
+                type="text"
+              />
+            </div>
+          </div>
+          <!-- Category Filter Chips -->
+          <div
+            class="w-full flex items-center justify-start sm:justify-center gap-space-xs sm:gap-space-sm mt-space-lg overflow-x-auto pb-2 scrollbar-none"
+            id="category-filter-bar"
+          >
+            <!-- Active Chip: Semua -->
+            <button
+              class="category-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container shadow-md font-label-md text-label-md transition-all shrink-0 cursor-pointer"
+              data-filter="all"
+            >
+              <span class="material-symbols-outlined text-[18px]">group</span>
+              <span>Semua</span>
+            </button>
+            <!-- Inactive Chip: Kepanitiaan -->
+            <button
+              class="category-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container/60 hover:bg-surface-container-high/80 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all shrink-0 cursor-pointer"
+              data-filter="kepanitiaan"
+            >
+              <span class="material-symbols-outlined text-[18px]">badge</span>
+              <span>Kepanitiaan</span>
+            </button>
+            <!-- Inactive Chip: Beasiswa -->
+            <button
+              class="category-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container/60 hover:bg-surface-container-high/80 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all shrink-0 cursor-pointer"
+              data-filter="beasiswa"
+            >
+              <span class="material-symbols-outlined text-[18px]">school</span>
+              <span>Beasiswa</span>
+            </button>
+            <!-- Inactive Chip: Lomba -->
+            <button
+              class="category-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container/60 hover:bg-surface-container-high/80 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all shrink-0 cursor-pointer"
+              data-filter="lomba"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >emoji_events</span
+              >
+              <span>Lomba</span>
+            </button>
+            <!-- Inactive Chip: Magang -->
+            <button
+              class="category-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container/60 hover:bg-surface-container-high/80 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all shrink-0 cursor-pointer"
+              data-filter="magang"
+            >
+              <span class="material-symbols-outlined text-[18px]">work</span>
+              <span>Magang</span>
+            </button>
+          </div>
+          <!-- Quick Feed Metadata Status Bar -->
+          <div
+            class="w-full flex items-center justify-between mt-space-xl pb-space-sm text-outline"
+          >
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+              <span
+                class="font-label-sm text-label-sm tracking-wide text-on-surface-variant"
+                >Pendaftaran yang tersedia:</span
+              >
+              <span
+                class="opportunity-count-badge font-label-sm text-label-sm font-bold px-2.5 py-0.5 rounded-full inline-flex items-center justify-center min-w-[28px] tabular-nums select-none shadow-sm"
+                id="active-counter-badge"
+                >14</span
+              >
+            </div>
+            <!-- Interactive Sort Dropdown -->
+            <div class="relative" id="sort-dropdown-container">
+              <button
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low/70 hover:bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/40 select-none shadow-sm"
+                id="sort-trigger-btn"
+                type="button"
+              >
+                <span class="sort-prefix-label text-outline">Urutkan:</span>
+                <span
+                  class="font-semibold text-on-surface tracking-tight"
+                  id="sort-active-label"
+                  >Tenggat Terdekat</span
+                >
+                <span
+                  class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200"
+                  id="sort-chevron-icon"
+                  >expand_more</span
+                >
+              </button>
+              <!-- Sort Dropdown Menu Modal/Popup -->
+              <div
+                class="absolute right-0 top-full mt-2 w-52 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/40 shadow-2xl py-1.5 z-40 transition-all duration-200 origin-top-right opacity-0 scale-95 hidden"
+                id="sort-menu-dropdown"
+                role="menu"
+              >
+                <button
+                  class="sort-dropdown-item w-full flex items-center justify-between px-3.5 py-2 text-left text-on-surface hover:bg-surface-variant/60 font-body-sm text-body-sm transition-colors cursor-pointer active-sort"
+                  data-sort="nearest"
+                  role="menuitem"
+                >
+                  <span class="font-medium">Tenggat Terdekat</span>
+                  <span
+                    class="check-icon material-symbols-outlined text-primary text-[18px]"
+                    >check</span
+                  >
+                </button>
+                <button
+                  class="sort-dropdown-item w-full flex items-center justify-between px-3.5 py-2 text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/60 font-body-sm text-body-sm transition-colors cursor-pointer"
+                  data-sort="furthest"
+                  role="menuitem"
+                >
+                  <span class="font-medium">Tenggat Terjauh</span>
+                  <span
+                    class="check-icon material-symbols-outlined text-primary text-[18px] hidden"
+                    >check</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Feed Section: Opportunity Cards (Max-Width 1040px) -->
+        <main
+          class="w-full max-w-[1040px] mx-auto px-margin-mobile sm:px-margin flex flex-col gap-5 mt-space-sm"
+          id="opportunity-container"
+        >
+          <!-- Opportunity Cards will be populated dynamically via JavaScript -->
+          <!-- Empty State (Hidden by default) -->
+          <article
+            class="opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300"
+            data-category="kepanitiaan"
+            data-deadline="2025-05-15"
+            data-expanded="false"
+            data-id="bem-ui-2026"
+          >
+            <div
+              class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start gap-space-md w-full"
+              >
+                <!-- Banner / Thumbnail -->
+                <div
+                  class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br from-secondary-container via-surface-container-high to-surface-container-lowest flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner"
+                >
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
+                  ></div>
+                  <span
+                    class="material-symbols-outlined text-primary text-[32px] drop-shadow-[0_0_8px_rgba(195,192,255,0.6)]"
+                    >local_fire_department</span
+                  >
+                  <span
+                    class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1"
+                    >BEM UI</span
+                  >
+                </div>
+                <!-- Header Metadata & Title -->
+                <div class="flex flex-col gap-1 w-full min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-primary-container/25 text-primary"
+                    >
+                      Kepanitiaan
+                    </span>
+                    <span class="font-label-sm text-label-sm text-outline"
+                      >• Organisasi Utama</span
+                    >
+                  </div>
+                  <h2
+                    class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5"
+                  >
+                    Open Recruitment BEM UI 2026
+                  </h2>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Bergabunglah bersama kami dalam membangun kampus yang lebih
+                    baik!
+                  </p>
+                  <!-- Metadata Icons Row -->
+                  <div
+                    class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline"
+                  >
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >calendar_today</span
+                      >
+                      <span>1 – 15 Mei 2025</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >location_on</span
+                      >
+                      <span>Universitas Indonesia</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >groups</span
+                      >
+                      <span>Terbuka untuk seluruh mahasiswa UI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Top Right Info Toggle Button -->
+              <button
+                aria-expanded="false"
+                aria-label="Toggle Details"
+                class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer"
+              >
+                <span
+                  class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300"
+                  >info</span
+                >
+              </button>
+            </div>
+            <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+            <div
+              class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+            >
+              <div
+                class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md"
+              >
+                <div class="flex flex-col justify-start">
+                  <h3
+                    class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Tentang Kegiatan
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    BEM UI membuka kesempatan bagi seluruh mahasiswa untuk
+                    bergabung dalam kepanitiaan Open Recruitment 2025/2026.
+                    Dalam kepanitiaan ini, kamu akan belajar, berkolaborasi, dan
+                    berkontribusi untuk kemajuan lingkungan kampus.
+                  </p>
+                  <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >timer</span
+                      >
+                      <span>Sisa 6 hari pendaftaran</span>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >psychology</span
+                      >
+                      <span>12 Divisi Pilihan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-space-md flex items-center justify-end gap-3">
+              <a
+                aria-label="Notify"
+                class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Open%20Recruitment%20BEM%20UI%202026&amp;dates=20250501/20250516&amp;details=Bergabunglah%20bersama%20kami%20dalam%20membangun%20kampus%20yang%20lebih%20baik!&amp;location=Universitas%20Indonesia"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Simpan ke Google Calendar"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all"
+                href="https://forms.gle/bem-ui-oprec-2026"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </article>
+          <article
+            class="opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300"
+            data-category="kepanitiaan"
+            data-deadline="2025-05-20"
+            data-expanded="false"
+            data-id="hima-2025"
+          >
+            <div
+              class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start gap-space-md w-full"
+              >
+                <!-- Banner / Thumbnail -->
+                <div
+                  class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br from-[#78350f] via-[#92400e] to-surface-container-lowest flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner"
+                >
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
+                  ></div>
+                  <span
+                    class="material-symbols-outlined text-amber-400 text-[32px] drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]"
+                    >hub</span
+                  >
+                  <span
+                    class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1"
+                    >HIMA TI</span
+                  >
+                </div>
+                <!-- Header Metadata & Title -->
+                <div class="flex flex-col gap-1 w-full min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-amber-950/60 text-amber-300"
+                    >
+                      Kepanitiaan
+                    </span>
+                    <span class="font-label-sm text-label-sm text-outline"
+                      >• Himpunan Jurusan</span
+                    >
+                  </div>
+                  <h2
+                    class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5"
+                  >
+                    Staff Pengurus HIMA Informatika 2025/2026
+                  </h2>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Wujudkan ekosistem mahasiswa teknologi yang kolaboratif dan
+                    adaptif.
+                  </p>
+                  <!-- Metadata Icons Row -->
+                  <div
+                    class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline"
+                  >
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >calendar_today</span
+                      >
+                      <span>10 – 20 Mei 2025</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >location_on</span
+                      >
+                      <span>Fakultas Ilmu Komputer</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >groups</span
+                      >
+                      <span>Mahasiswa Aktif Angkatan 2023 &amp; 2024</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Top Right Info Toggle Button -->
+              <button
+                aria-expanded="false"
+                aria-label="Toggle Details"
+                class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer"
+              >
+                <span
+                  class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300"
+                  >info</span
+                >
+              </button>
+            </div>
+            <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+            <div
+              class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+            >
+              <div
+                class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md"
+              >
+                <div class="flex flex-col justify-start">
+                  <h3
+                    class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    Tentang Kegiatan
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    HIMA Informatika membuka regenerasi staf untuk divisi Riset
+                    &amp; Teknologi, Hubungan Masyarakat, Pengembangan Karier,
+                    dan Pengabdian Masyarakat. Dapatkan pengalaman berorganisasi
+                    tingkat fakultas yang berdampak nyata.
+                  </p>
+                  <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >timer</span
+                      >
+                      <span>Sisa 11 hari</span>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >badge</span
+                      >
+                      <span>SK Kepengurusan Resmi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-space-md flex items-center justify-end gap-3">
+              <a
+                aria-label="Notify"
+                class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Staff%20Pengurus%20HIMA%20Informatika%202025%2F2026&amp;dates=20250510/20250521&amp;details=Wujudkan%20ekosistem%20mahasiswa%20teknologi%20yang%20kolaboratif%20dan%20adaptif.&amp;location=Fakultas%20Ilmu%20Komputer"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Simpan ke Google Calendar"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all"
+                href="https://forms.gle/hima-ti-oprec-2025"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </article>
+          <article
+            class="opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300"
+            data-category="beasiswa"
+            data-deadline="2025-05-25"
+            data-expanded="false"
+            data-id="astra-1st-2025"
+          >
+            <div
+              class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start gap-space-md w-full"
+              >
+                <!-- Banner / Thumbnail -->
+                <div
+                  class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-surface-container-lowest flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner"
+                >
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
+                  ></div>
+                  <span
+                    class="material-symbols-outlined text-blue-400 text-[32px] drop-shadow-[0_0_8px_rgba(96,165,250,0.5)]"
+                    >workspace_premium</span
+                  >
+                  <span
+                    class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1"
+                    >Astra 1st</span
+                  >
+                </div>
+                <!-- Header Metadata & Title -->
+                <div class="flex flex-col gap-1 w-full min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-blue-950/60 text-blue-300"
+                    >
+                      Beasiswa
+                    </span>
+                    <span class="font-label-sm text-label-sm text-outline"
+                      >• Dana Pendidikan + Mentoring</span
+                    >
+                  </div>
+                  <h2
+                    class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5"
+                  >
+                    Astra 1st Leadership &amp; Scholarship 2025
+                  </h2>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Program beasiswa komprehensif dan inkubasi kepemimpinan muda
+                    oleh Astra International.
+                  </p>
+                  <!-- Metadata Icons Row -->
+                  <div
+                    class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline"
+                  >
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >calendar_today</span
+                      >
+                      <span>1 Mei – 25 Mei 2025</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >public</span
+                      >
+                      <span>Seluruh Indonesia (Hybrid)</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >school</span
+                      >
+                      <span>Mahasiswa S1 Semester 4 – 6</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Top Right Info Toggle Button -->
+              <button
+                aria-expanded="false"
+                aria-label="Toggle Details"
+                class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer"
+              >
+                <span
+                  class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300"
+                  >info</span
+                >
+              </button>
+            </div>
+            <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+            <div
+              class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+            >
+              <div
+                class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md"
+              >
+                <div class="flex flex-col justify-start">
+                  <h3
+                    class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Tentang Kegiatan
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Astra 1st memberikan bantuan biaya perkuliahan satu tahun
+                    penuh, dana pengembangan proyek inovasi, dan program
+                    mentoring intensif bersama para eksekutif Astra
+                    International untuk mencetak pemimpin masa depan bangsa.
+                  </p>
+                  <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >timer</span
+                      >
+                      <span>Tenggat 25 Mei 2025</span>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >star</span
+                      >
+                      <span>Jalur Cepat Rekrutmen Astra</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-space-md flex items-center justify-end gap-3">
+              <a
+                aria-label="Notify"
+                class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Astra%201st%20Leadership%20%26%20Scholarship%202025&amp;dates=20250501/20250526&amp;details=Program%20beasiswa%20komprehensif%20dan%20inkubasi%20kepemimpinan%20muda%20oleh%20Astra%20International.&amp;location=Seluruh%20Indonesia%20(Hybrid)"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Simpan ke Google Calendar"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all"
+                href="https://satu-indonesia.com/astra1st"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </article>
+          <article
+            class="opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300"
+            data-category="beasiswa"
+            data-deadline="2025-05-30"
+            data-expanded="false"
+            data-id="djarum-plus-2025"
+          >
+            <div
+              class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start gap-space-md w-full"
+              >
+                <!-- Banner / Thumbnail -->
+                <div
+                  class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br from-[#881337] via-[#9f1239] to-surface-container-lowest flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner"
+                >
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
+                  ></div>
+                  <span
+                    class="material-symbols-outlined text-rose-400 text-[32px] drop-shadow-[0_0_8px_rgba(251,113,133,0.5)]"
+                    >verified</span
+                  >
+                  <span
+                    class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1"
+                    >Djarum Plus</span
+                  >
+                </div>
+                <!-- Header Metadata & Title -->
+                <div class="flex flex-col gap-1 w-full min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-rose-950/60 text-rose-300"
+                    >
+                      Beasiswa
+                    </span>
+                    <span class="font-label-sm text-label-sm text-outline"
+                      >• Soft Skills &amp; Beasiswa</span
+                    >
+                  </div>
+                  <h2
+                    class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5"
+                  >
+                    Djarum Beasiswa Plus Angkatan ke-41
+                  </h2>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Bukan hanya bantuan finansial, tetapi pembekalan soft skills
+                    teruji selama 1 tahun penuh.
+                  </p>
+                  <!-- Metadata Icons Row -->
+                  <div
+                    class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline"
+                  >
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >calendar_today</span
+                      >
+                      <span>20 Mar – 30 Mei 2025</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >apartment</span
+                      >
+                      <span>Nasional (Berbagai PTN/PTS)</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >school</span
+                      >
+                      <span>Mahasiswa S1 Semester 4</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Top Right Info Toggle Button -->
+              <button
+                aria-expanded="false"
+                aria-label="Toggle Details"
+                class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer"
+              >
+                <span
+                  class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300"
+                  >info</span
+                >
+              </button>
+            </div>
+            <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+            <div
+              class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+            >
+              <div
+                class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md"
+              >
+                <div class="flex flex-col justify-start">
+                  <h3
+                    class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                    Tentang Kegiatan
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Djarum Beasiswa Plus merupakan beasiswa prestasi yang
+                    melatih Nation Building, Character Building, Leadership
+                    Development, Competition Challenges, serta International
+                    Exposure bagi generasi penerus bangsa Indonesia.
+                  </p>
+                  <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >timer</span
+                      >
+                      <span>Tenggat 30 Mei 2025</span>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >military_tech</span
+                      >
+                      <span>Pelatihan Soft Skills Lengkap</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-space-md flex items-center justify-end gap-3">
+              <a
+                aria-label="Notify"
+                class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Djarum%20Beasiswa%20Plus%20Angkatan%20ke-41&amp;dates=20250320/20250531&amp;details=Bukan%20hanya%20bantuan%20finansial%2C%20tetapi%20pembekalan%20soft%20skills%20teruji%20selama%201%20tahun%20penuh.&amp;location=Nasional%20(Berbagai%20PTN%2FPTS)"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Simpan ke Google Calendar"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all"
+                href="https://djarumbeasiswaplus.org"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </article>
+          <article
+            class="opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300"
+            data-category="kepanitiaan"
+            data-deadline="2025-06-05"
+            data-expanded="false"
+            data-id="dies-natalis-2025"
+          >
+            <div
+              class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start gap-space-md w-full"
+              >
+                <!-- Banner / Thumbnail -->
+                <div
+                  class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br from-[#312e81] via-[#3730a3] to-surface-container-lowest flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner"
+                >
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"
+                  ></div>
+                  <span
+                    class="material-symbols-outlined text-indigo-400 text-[32px] drop-shadow-[0_0_8px_rgba(129,140,248,0.5)]"
+                    >celebration</span
+                  >
+                  <span
+                    class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1"
+                    >Dies Natalis</span
+                  >
+                </div>
+                <!-- Header Metadata & Title -->
+                <div class="flex flex-col gap-1 w-full min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-indigo-950/60 text-indigo-300"
+                    >
+                      Kepanitiaan
+                    </span>
+                    <span class="font-label-sm text-label-sm text-outline"
+                      >• Acara Tahunan Akbar</span
+                    >
+                  </div>
+                  <h2
+                    class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5"
+                  >
+                    Panitia Pelaksana Dies Natalis Universitas 2025
+                  </h2>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Jadilah bagian dari perayaan momentum terbesar universitas
+                    tahun ini.
+                  </p>
+                  <!-- Metadata Icons Row -->
+                  <div
+                    class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline"
+                  >
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >calendar_today</span
+                      >
+                      <span>15 Mei – 5 Juni 2025</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >location_on</span
+                      >
+                      <span>Kampus Utama &amp; Balairung</span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >groups</span
+                      >
+                      <span>Semua Jurusan &amp; Angkatan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Top Right Info Toggle Button -->
+              <button
+                aria-expanded="false"
+                aria-label="Toggle Details"
+                class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer"
+              >
+                <span
+                  class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300"
+                  >info</span
+                >
+              </button>
+            </div>
+            <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+            <div
+              class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0"
+            >
+              <div
+                class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md"
+              >
+                <div class="flex flex-col justify-start">
+                  <h3
+                    class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                    Tentang Kegiatan
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Kepanitiaan Dies Natalis mengelola konser festival budaya,
+                    pameran riset, seminar internasional, dan perlombaan
+                    olahraga sivitas akademika. Kesempatan networking lintas
+                    fakultas dan alumni ternama.
+                  </p>
+                  <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >timer</span
+                      >
+                      <span>Tenggat 5 Juni 2025</span>
+                    </div>
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >event</span
+                      >
+                      <span>Konser &amp; Expo Nasional</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-space-md flex items-center justify-end gap-3">
+              <a
+                aria-label="Notify"
+                class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Panitia%20Pelaksana%20Dies%20Natalis%20Universitas%202025&amp;dates=20250515/20250606&amp;details=Jadilah%20bagian%20dari%20perayaan%20momentum%20terbesar%20universitas%20tahun%20ini.&amp;location=Kampus%20Utama%20%26%20Balairung"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="Simpan ke Google Calendar"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all"
+                href="https://forms.gle/dies-natalis-2025"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>Register</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </article>
+          <div
+            class="hidden flex-col items-center justify-center text-center p-space-xl rounded-2xl bg-surface-container/40 border border-outline-variant/30 backdrop-blur-xl transition-all duration-300"
+            id="empty-state-notice"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-surface-container-high/60 flex items-center justify-center mb-4 text-outline"
+            >
+              <span class="material-symbols-outlined text-[32px]"
+                >search_off</span
+              >
+            </div>
+            <h3
+              class="font-headline-sm text-headline-sm text-on-surface mb-1"
+              id="empty-state-title"
+            >
+              Tidak ada kegiatan yang cocok
+            </h3>
+            <p
+              class="font-body-md text-body-md text-on-surface-variant max-w-md"
+              id="empty-state-desc"
+            >
+              Tidak ada kegiatan yang cocok dengan kata kunci pencarian. Coba
+              periksa kembali kata kunci atau pilih kategori lainnya.
+            </p>
+            <button
+              class="mt-space-md inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md transition-all cursor-pointer"
+              id="reset-filter-btn"
+            >
+              <span class="material-symbols-outlined text-[16px]">refresh</span>
+              <span>Tampilkan Semua Kegiatan</span>
+            </button>
+          </div>
+        </main>
+        <!-- Community Activity Sparkline / Live Feed Mini-Indicator -->
+        <aside
+          class="w-full max-w-[1040px] mx-auto px-margin-mobile sm:px-margin mt-space-lg flex items-center text-outline font-label-sm text-label-sm justify-center"
+        >
+          <button
+            class="flex items-center gap-2 hover:text-on-surface text-outline transition-all cursor-pointer px-4 py-2 rounded-xl bg-surface-container-low/70 border border-outline-variant/30 hover:bg-surface-container-high focus:outline-none shadow-sm select-none"
+            id="load-more-btn"
+            style="display: flex"
+            type="button"
+          >
+            <span class="font-medium tracking-tight" id="load-more-text"
+              >Muat lebih banyak (9 lagi)</span
+            >
+            <span
+              class="material-symbols-outlined text-[18px] transition-transform duration-200"
+              id="load-more-icon"
+              >arrow_downward</span
+            >
+          </button>
+        </aside>
+      </div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 0. Clean & Minimalist Pill Switch (No Text, Track + Icon Knob only)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById("theme-toggle-btn");
+        const pillKnob = document.getElementById("pill-knob");
+        const pillIconContainer = document.getElementById(
+          "pill-icon-container",
+        );
+
+        const moonIconSvg = `<svg class="w-3.5 h-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path></svg>`;
+        const sunIconSvg = `<svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+        function renderPillState(isDark) {
+          if (!themeToggleBtn || !pillKnob) return;
+          const knobTravel = 28;
+
+          if (isDark) {
+            themeToggleBtn.classList.remove("bg-[#ebebeb]", "border-black/10");
+            themeToggleBtn.classList.add("bg-[#1e1e1e]", "border-white/10");
+            themeToggleBtn.setAttribute("aria-checked", "true");
+            themeToggleBtn.setAttribute("aria-label", "Switch to Daymode");
+            themeToggleBtn.setAttribute("title", "Switch to Daymode");
+            pillKnob.style.transform = "translateX(0px)";
+            pillIconContainer.innerHTML = moonIconSvg;
+          } else {
+            themeToggleBtn.classList.remove("bg-[#1e1e1e]", "border-white/10");
+            themeToggleBtn.classList.add("bg-[#ebebeb]", "border-black/10");
+            themeToggleBtn.setAttribute("aria-checked", "false");
+            themeToggleBtn.setAttribute("aria-label", "Switch to Nightmode");
+            themeToggleBtn.setAttribute("title", "Switch to Nightmode");
+            pillKnob.style.transform = `translateX(${knobTravel}px)`;
+            pillIconContainer.innerHTML = sunIconSvg;
+          }
+        }
+
+        if (themeToggleBtn) {
+          renderPillState(htmlEl.classList.contains("dark"));
+          themeToggleBtn.addEventListener("click", () => {
+            const isDark = htmlEl.classList.toggle("dark");
+            renderPillState(isDark);
+          });
+        }
+
+        // Live Concurrent Visitors Tracker Simulation
+        const liveCountEl = document.getElementById("live-visitor-count");
+        if (liveCountEl) {
+          const STORAGE_KEY = "aktifyuk_live_visitors_state";
+          let baseCount = 1428;
+
+          try {
+            const savedCount =
+              sessionStorage.getItem(STORAGE_KEY) ||
+              localStorage.getItem(STORAGE_KEY);
+            if (savedCount) {
+              const parsed = parseInt(savedCount, 10);
+              if (!isNaN(parsed) && parsed > 1000 && parsed < 2500) {
+                baseCount = parsed;
+              }
+            }
+          } catch (e) {
+            // Storage access error fallback
+          }
+
+          function formatNumber(num) {
+            return num.toLocaleString("id-ID");
+          }
+
+          function updateLiveCount(newVal) {
+            baseCount = newVal;
+            liveCountEl.textContent = formatNumber(baseCount);
+            try {
+              sessionStorage.setItem(STORAGE_KEY, baseCount.toString());
+            } catch (e) {}
+          }
+
+          // Set initial formatted count
+          updateLiveCount(baseCount);
+
+          // Natural fluctuation simulation (±1 to 3 users every 3-5 seconds)
+          function scheduleNextFluctuation() {
+            const delay = Math.floor(Math.random() * 2500) + 3000; // 3 to 5.5s
+            setTimeout(() => {
+              // Dynamic random delta favoring slight balance around 1400-1450
+              const deltaOptions = [-3, -2, -1, 1, 1, 2, 2, 3];
+              const randomDelta =
+                deltaOptions[Math.floor(Math.random() * deltaOptions.length)];
+
+              // Prevent drift too far from realistic range
+              let nextCount = baseCount + randomDelta;
+              if (nextCount < 1350) nextCount += 4;
+              if (nextCount > 1520) nextCount -= 4;
+
+              updateLiveCount(nextCount);
+              scheduleNextFluctuation();
+            }, delay);
+          }
+
+          scheduleNextFluctuation();
+        }
+
+        // Complete Database of Opportunities (14 Indonesian student activities across categories)
+        const OPPORTUNITY_DATA = [
+          {
+            id: "bem-ui-2026",
+            category: "kepanitiaan",
+            categoryLabel: "Kepanitiaan",
+            badgeClass: "bg-primary-container/25 text-primary",
+            categoryMeta: "Organisasi Utama",
+            title: "Open Recruitment BEM UI 2026",
+            tagline:
+              "Bergabunglah bersama kami dalam membangun kampus yang lebih baik!",
+            deadline: "2025-05-15",
+            datesLabel: "1 – 15 Mei 2025",
+            location: "Universitas Indonesia",
+            locationIcon: "location_on",
+            eligibility: "Terbuka untuk seluruh mahasiswa UI",
+            eligibilityIcon: "groups",
+            orgName: "BEM UI",
+            icon: "local_fire_department",
+            iconColor: "text-primary",
+            glowColor: "rgba(195,192,255,0.6)",
+            bannerGradient:
+              "from-secondary-container via-surface-container-high to-surface-container-lowest",
+            badgeAccentColor: "bg-primary",
+            aboutText:
+              "BEM UI membuka kesempatan bagi seluruh mahasiswa untuk bergabung dalam kepanitiaan Open Recruitment 2025/2026. Dalam kepanitiaan ini, kamu akan belajar, berkolaborasi, dan berkontribusi untuk kemajuan lingkungan kampus.",
+            chips: [
+              { icon: "timer", text: "Sisa 6 hari pendaftaran" },
+              { icon: "psychology", text: "12 Divisi Pilihan" },
+            ],
+            regUrl: "https://forms.gle/bem-ui-oprec-2026",
+            calStart: "20250501",
+            calEnd: "20250516",
+          },
+          {
+            id: "green-impact-2025",
+            category: "beasiswa",
+            categoryLabel: "Beasiswa",
+            badgeClass: "bg-emerald-950/60 text-emerald-300",
+            categoryMeta: "Pendanaan Penuh",
+            title: "Green Impact Scholarship 2025",
+            tagline:
+              "Beasiswa untuk mahasiswa berprestasi yang peduli lingkungan.",
+            deadline: "2025-06-30",
+            datesLabel: "5 Mei – 30 Juni 2025",
+            location: "Universitas Indonesia",
+            locationIcon: "location_on",
+            eligibility: "Mahasiswa aktif S1",
+            eligibilityIcon: "school",
+            orgName: "Green Impact",
+            icon: "eco",
+            iconColor: "text-white",
+            glowColor: "rgba(52,211,153,0.5)",
+            bannerGradient:
+              "from-[#064e3b] via-[#065f46] to-surface-container-lowest",
+            badgeAccentColor: "bg-emerald-400",
+            aboutText:
+              "Green Impact Scholarship 2025 didedikasikan untuk mahasiswa S1 yang memiliki inisiatif nyata di bidang kelestarian lingkungan dan keberlanjutan. Program ini menyediakan dana pendidikan penuh, bimbingan proyek hijau terapan, serta kesempatan networking internasional.",
+            chips: [
+              { icon: "timer", text: "Tenggat 30 Juni 2025" },
+              { icon: "public", text: "Proyek Hijau Berkelanjutan" },
+            ],
+            regUrl: "https://forms.gle/green-impact-scholarship-2025",
+            calStart: "20250505",
+            calEnd: "20250701",
+          },
+          {
+            id: "technova-2025",
+            category: "lomba",
+            categoryLabel: "Lomba",
+            badgeClass: "bg-purple-950/60 text-purple-300",
+            categoryMeta: "Hadiah IDR 50.000.000",
+            title: "TechNova Innovation Challenge 2025",
+            tagline: "Lomba inovasi teknologi untuk generasi muda Indonesia.",
+            deadline: "2025-07-20",
+            datesLabel: "10 Mei – 20 Juli 2025",
+            location: "Online & Offline",
+            locationIcon: "devices",
+            eligibility: "Pelajar & Mahasiswa",
+            eligibilityIcon: "school",
+            orgName: "TechNova",
+            icon: "military_tech",
+            iconColor: "text-[#fbbf24]",
+            glowColor: "rgba(251,191,36,0.5)",
+            bannerGradient:
+              "from-[#4c1d95] via-[#581c87] to-surface-container-lowest",
+            badgeAccentColor: "bg-secondary",
+            aboutText:
+              "TechNova Innovation Challenge mengundang tim mahasiswa dan pelajar se-Indonesia untuk merancang solusi digital berbasis AI, IoT, atau Cloud Computing. Hadirkan inovasi nyata untuk menjawab tantangan industri dan komunitas lokal.",
+            chips: [
+              { icon: "timer", text: "Sisa 24 hari pendaftaran" },
+              { icon: "military_tech", text: "Total Hadiah 50 Juta IDR" },
+            ],
+            regUrl: "https://forms.gle/technova-challenge-2025",
+            calStart: "20250510",
+            calEnd: "20250721",
+          },
+          {
+            id: "goto-fin-2025",
+            category: "magang",
+            categoryLabel: "Magang",
+            badgeClass: "bg-cyan-950/60 text-cyan-300",
+            categoryMeta: "Uang Saku & Konversi SKS",
+            title: "Software Engineer Intern – GoTo Financial 2025",
+            tagline:
+              "Kembangkan sistem pembayaran digital berskala nasional bersama tech lead industri terkemuka.",
+            deadline: "2025-07-30",
+            datesLabel: "15 Mei – 30 Juli 2025",
+            location: "Hybrid (Jakarta & Remote)",
+            locationIcon: "domain",
+            eligibility: "Mahasiswa CS, IT, atau Terkait",
+            eligibilityIcon: "code",
+            orgName: "GoTo Group",
+            icon: "terminal",
+            iconColor: "text-[#38bdf8]",
+            glowColor: "rgba(56,189,248,0.5)",
+            bannerGradient:
+              "from-[#0c4a6e] via-[#0369a1] to-surface-container-lowest",
+            badgeAccentColor: "bg-cyan-400",
+            aboutText:
+              "Program magang berbayar 6 bulan untuk mahasiswa tingkat akhir atau baru lulus. Kamu akan langsung berkontribusi pada pengembangan arsitektur microservices GoPay dan ekosistem fintech GoTo dengan mentoring intensif 1-on-1 bersama principal engineer.",
+            chips: [
+              { icon: "timer", text: "Tenggat 30 Juli 2025" },
+              { icon: "payments", text: "Paid Internship & Health Benefit" },
+            ],
+            regUrl: "https://careers.gotocompany.com/intern-2025",
+            calStart: "20250515",
+            calEnd: "20250731",
+          },
+          {
+            id: "astra-1st-2025",
+            category: "beasiswa",
+            categoryLabel: "Beasiswa",
+            badgeClass: "bg-blue-950/60 text-blue-300",
+            categoryMeta: "Dana Pendidikan + Mentoring",
+            title: "Astra 1st Leadership & Scholarship 2025",
+            tagline:
+              "Program beasiswa komprehensif dan inkubasi kepemimpinan muda oleh Astra International.",
+            deadline: "2025-05-25",
+            datesLabel: "1 Mei – 25 Mei 2025",
+            location: "Seluruh Indonesia (Hybrid)",
+            locationIcon: "public",
+            eligibility: "Mahasiswa S1 Semester 4 – 6",
+            eligibilityIcon: "school",
+            orgName: "Astra 1st",
+            icon: "workspace_premium",
+            iconColor: "text-blue-400",
+            glowColor: "rgba(96,165,250,0.5)",
+            bannerGradient:
+              "from-[#1e3a8a] via-[#1d4ed8] to-surface-container-lowest",
+            badgeAccentColor: "bg-blue-400",
+            aboutText:
+              "Astra 1st memberikan bantuan biaya perkuliahan satu tahun penuh, dana pengembangan proyek inovasi, dan program mentoring intensif bersama para eksekutif Astra International untuk mencetak pemimpin masa depan bangsa.",
+            chips: [
+              { icon: "timer", text: "Tenggat 25 Mei 2025" },
+              { icon: "star", text: "Jalur Cepat Rekrutmen Astra" },
+            ],
+            regUrl: "https://satu-indonesia.com/astra1st",
+            calStart: "20250501",
+            calEnd: "20250526",
+          },
+          {
+            id: "hima-2025",
+            category: "kepanitiaan",
+            categoryLabel: "Kepanitiaan",
+            badgeClass: "bg-amber-950/60 text-amber-300",
+            categoryMeta: "Himpunan Jurusan",
+            title: "Staff Pengurus HIMA Informatika 2025/2026",
+            tagline:
+              "Wujudkan ekosistem mahasiswa teknologi yang kolaboratif dan adaptif.",
+            deadline: "2025-05-20",
+            datesLabel: "10 – 20 Mei 2025",
+            location: "Fakultas Ilmu Komputer",
+            locationIcon: "location_on",
+            eligibility: "Mahasiswa Aktif Angkatan 2023 & 2024",
+            eligibilityIcon: "groups",
+            orgName: "HIMA TI",
+            icon: "hub",
+            iconColor: "text-amber-400",
+            glowColor: "rgba(251,191,36,0.4)",
+            bannerGradient:
+              "from-[#78350f] via-[#92400e] to-surface-container-lowest",
+            badgeAccentColor: "bg-amber-400",
+            aboutText:
+              "HIMA Informatika membuka regenerasi staf untuk divisi Riset & Teknologi, Hubungan Masyarakat, Pengembangan Karier, dan Pengabdian Masyarakat. Dapatkan pengalaman berorganisasi tingkat fakultas yang berdampak nyata.",
+            chips: [
+              { icon: "timer", text: "Sisa 11 hari" },
+              { icon: "badge", text: "SK Kepengurusan Resmi" },
+            ],
+            regUrl: "https://forms.gle/hima-ti-oprec-2025",
+            calStart: "20250510",
+            calEnd: "20250521",
+          },
+          {
+            id: "djarum-plus-2025",
+            category: "beasiswa",
+            categoryLabel: "Beasiswa",
+            badgeClass: "bg-rose-950/60 text-rose-300",
+            categoryMeta: "Soft Skills & Beasiswa",
+            title: "Djarum Beasiswa Plus Angkatan ke-41",
+            tagline:
+              "Bukan hanya bantuan finansial, tetapi pembekalan soft skills teruji selama 1 tahun penuh.",
+            deadline: "2025-05-30",
+            datesLabel: "20 Mar – 30 Mei 2025",
+            location: "Nasional (Berbagai PTN/PTS)",
+            locationIcon: "apartment",
+            eligibility: "Mahasiswa S1 Semester 4",
+            eligibilityIcon: "school",
+            orgName: "Djarum Plus",
+            icon: "verified",
+            iconColor: "text-rose-400",
+            glowColor: "rgba(251,113,133,0.5)",
+            bannerGradient:
+              "from-[#881337] via-[#9f1239] to-surface-container-lowest",
+            badgeAccentColor: "bg-rose-400",
+            aboutText:
+              "Djarum Beasiswa Plus merupakan beasiswa prestasi yang melatih Nation Building, Character Building, Leadership Development, Competition Challenges, serta International Exposure bagi generasi penerus bangsa Indonesia.",
+            chips: [
+              { icon: "timer", text: "Tenggat 30 Mei 2025" },
+              { icon: "military_tech", text: "Pelatihan Soft Skills Lengkap" },
+            ],
+            regUrl: "https://djarumbeasiswaplus.org",
+            calStart: "20250320",
+            calEnd: "20250531",
+          },
+          {
+            id: "dies-natalis-2025",
+            category: "kepanitiaan",
+            categoryLabel: "Kepanitiaan",
+            badgeClass: "bg-indigo-950/60 text-indigo-300",
+            categoryMeta: "Acara Tahunan Akbar",
+            title: "Panitia Pelaksana Dies Natalis Universitas 2025",
+            tagline:
+              "Jadilah bagian dari perayaan momentum terbesar universitas tahun ini.",
+            deadline: "2025-06-05",
+            datesLabel: "15 Mei – 5 Juni 2025",
+            location: "Kampus Utama & Balairung",
+            locationIcon: "location_on",
+            eligibility: "Semua Jurusan & Angkatan",
+            eligibilityIcon: "groups",
+            orgName: "Dies Natalis",
+            icon: "celebration",
+            iconColor: "text-indigo-400",
+            glowColor: "rgba(129,140,248,0.5)",
+            bannerGradient:
+              "from-[#312e81] via-[#3730a3] to-surface-container-lowest",
+            badgeAccentColor: "bg-indigo-400",
+            aboutText:
+              "Kepanitiaan Dies Natalis mengelola konser festival budaya, pameran riset, seminar internasional, dan perlombaan olahraga sivitas akademika. Kesempatan networking lintas fakultas dan alumni ternama.",
+            chips: [
+              { icon: "timer", text: "Tenggat 5 Juni 2025" },
+              { icon: "event", text: "Konser & Expo Nasional" },
+            ],
+            regUrl: "https://forms.gle/dies-natalis-2025",
+            calStart: "20250515",
+            calEnd: "20250606",
+          },
+          {
+            id: "hackathon-nasional-2025",
+            category: "lomba",
+            categoryLabel: "Lomba",
+            badgeClass: "bg-teal-950/60 text-teal-300",
+            categoryMeta: "Total Hadiah IDR 120.000.000",
+            title: "National FinTech & AI Hackathon 2025",
+            tagline:
+              "48 jam maraton coding dan perancangan produk finansial inklusif berbasis Generative AI.",
+            deadline: "2025-06-15",
+            datesLabel: "1 Juni – 15 Juni 2025",
+            location: "Jakarta Convention Center & Online",
+            locationIcon: "devices",
+            eligibility: "Tim Mahasiswa (2-4 orang)",
+            eligibilityIcon: "groups",
+            orgName: "Hackathon ID",
+            icon: "code_blocks",
+            iconColor: "text-teal-400",
+            glowColor: "rgba(45,212,191,0.5)",
+            bannerGradient:
+              "from-[#134e4a] via-[#115e59] to-surface-container-lowest",
+            badgeAccentColor: "bg-teal-400",
+            aboutText:
+              "Ajang adu kreasi software solution tingkat nasional yang disponsori oleh konsorsium perbankan digital. Bangun purwarupa solusi keuangan mikro dan inklusi finansial dengan bimbingan arsitek cloud kelas dunia.",
+            chips: [
+              { icon: "timer", text: "Tenggat 15 Juni 2025" },
+              {
+                icon: "rocket_launch",
+                text: "Inkubasi Startup & Seed Funding",
+              },
+            ],
+            regUrl: "https://hackathon.id/national-2025",
+            calStart: "20250601",
+            calEnd: "20250616",
+          },
+          {
+            id: "magang-tokopedia-2025",
+            category: "magang",
+            categoryLabel: "Magang",
+            badgeClass: "bg-emerald-950/60 text-emerald-300",
+            categoryMeta: "Product Management Track",
+            title: "Product Management Intern – Tokopedia",
+            tagline:
+              "Pelajari cara merancang fitur e-commerce terdepan bersama Product Lead berpengalaman.",
+            deadline: "2025-06-20",
+            datesLabel: "20 Mei – 20 Juni 2025",
+            location: "Tokopedia Tower, Jakarta Selatan",
+            locationIcon: "domain",
+            eligibility: "Mahasiswa Tingkat Akhir / Fresh Graduate",
+            eligibilityIcon: "school",
+            orgName: "Tokopedia",
+            icon: "shopping_bag",
+            iconColor: "text-emerald-400",
+            glowColor: "rgba(52,211,153,0.5)",
+            bannerGradient:
+              "from-[#064e3b] via-[#047857] to-surface-container-lowest",
+            badgeAccentColor: "bg-emerald-400",
+            aboutText:
+              "Sebagai Product Management Intern, kamu akan memimpin inisiatif riset pengguna, menyusun product requirement document (PRD), dan berkolaborasi langsung dengan tim desainer UI/UX serta engineering tim e-commerce.",
+            chips: [
+              { icon: "timer", text: "Tenggat 20 Juni 2025" },
+              { icon: "paid", text: "Competitive Allowance + Laptop" },
+            ],
+            regUrl: "https://www.tokopedia.com/careers/internship",
+            calStart: "20250520",
+            calEnd: "20250621",
+          },
+          {
+            id: "bcg-case-2025",
+            category: "lomba",
+            categoryLabel: "Lomba",
+            badgeClass: "bg-emerald-950/60 text-emerald-300",
+            categoryMeta: "Fast-track Interview",
+            title: "Southeast Asia Business Case Competition 2025",
+            tagline:
+              "Pecahkan studi kasus bisnis strategis dan menangkan kesempatan mentorship konsultan top tier.",
+            deadline: "2025-06-25",
+            datesLabel: "1 – 25 Juni 2025",
+            location: "Online / Grand Final Jakarta",
+            locationIcon: "analytics",
+            eligibility: "Mahasiswa Semua Jurusan S1",
+            eligibilityIcon: "groups",
+            orgName: "Case Club",
+            icon: "trending_up",
+            iconColor: "text-emerald-300",
+            glowColor: "rgba(110,231,183,0.5)",
+            bannerGradient:
+              "from-[#064e3b] via-[#0f766e] to-surface-container-lowest",
+            badgeAccentColor: "bg-emerald-300",
+            aboutText:
+              "Kompetisi analisis kasus bisnis tingkat regional Asia Tenggara. Peserta ditantang memformulasikan strategi transformasi digital dan efisiensi operasional bagi perusahaan multinasional terkemuka.",
+            chips: [
+              { icon: "timer", text: "Tenggat 25 Juni 2025" },
+              { icon: "emoji_events", text: "Trofi & Dana Rp 35 Juta" },
+            ],
+            regUrl: "https://forms.gle/sea-business-case-2025",
+            calStart: "20250601",
+            calEnd: "20250626",
+          },
+          {
+            id: "kkn-tematik-2025",
+            category: "kepanitiaan",
+            categoryLabel: "Kepanitiaan",
+            badgeClass: "bg-orange-950/60 text-orange-300",
+            categoryMeta: "Pengabdian Masyarakat",
+            title: "Koordinator Tim KKN Tematik Desa Berdikari 2025",
+            tagline:
+              "Pemberdayaan UMKM pedesaan berbasis teknologi tepat guna dan literasi keuangan.",
+            deadline: "2025-07-05",
+            datesLabel: "10 Juni – 5 Juli 2025",
+            location: "Wilayah Jawa Barat & Banten",
+            locationIcon: "cottage",
+            eligibility: "Mahasiswa S1 Minimal Semester 5",
+            eligibilityIcon: "school",
+            orgName: "KKN Dikti",
+            icon: "volunteer_activism",
+            iconColor: "text-orange-400",
+            glowColor: "rgba(251,146,60,0.5)",
+            bannerGradient:
+              "from-[#7c2d12] via-[#9a3412] to-surface-container-lowest",
+            badgeAccentColor: "bg-orange-400",
+            aboutText:
+              "Program pengabdian masyarakat resmi dengan konversi 4 SKS mata kuliah wajib. Bersama tim multidisiplin ilmu, kamu akan mendampingi masyarakat desa dalam digitalisasi produk lokal dan sanitasi air bersih.",
+            chips: [
+              { icon: "timer", text: "Tenggat 5 Juli 2025" },
+              {
+                icon: "card_membership",
+                text: "Sertifikat Pengabdian Resmi Kemendikbud",
+              },
+            ],
+            regUrl: "https://kkn.kemdikbud.go.id",
+            calStart: "20250610",
+            calEnd: "20250706",
+          },
+          {
+            id: "telkom-intern-2025",
+            category: "magang",
+            categoryLabel: "Magang",
+            badgeClass: "bg-red-950/60 text-red-300",
+            categoryMeta: "Digital Talent Program",
+            title: "Data Scientist & AI Research Intern – Telkom DDS",
+            tagline:
+              "Eksplorasi data telekomunikasi big data dan model NLP untuk solusi enterprise nasional.",
+            deadline: "2025-07-15",
+            datesLabel: "15 Juni – 15 Juli 2025",
+            location: "Telkom Landmark Tower, Jakarta",
+            locationIcon: "domain",
+            eligibility: "Mahasiswa Statistika, Data, atau Ilmu Komputer",
+            eligibilityIcon: "insights",
+            orgName: "Telkom DDS",
+            icon: "database",
+            iconColor: "text-red-400",
+            glowColor: "rgba(248,113,113,0.5)",
+            bannerGradient:
+              "from-[#7f1d1d] via-[#991b1b] to-surface-container-lowest",
+            badgeAccentColor: "bg-red-400",
+            aboutText:
+              "Telkom Digital Digital Solution (DDS) membuka lowongan magang riset AI. Terlibat dalam pengolahan puluhan terabyte data riil pengguna, pengembangan pipeline LLM bahasa daerah, dan implementasi machine learning di industri.",
+            chips: [
+              { icon: "timer", text: "Tenggat 15 Juli 2025" },
+              { icon: "token", text: "Akses Supercomputing Cluster" },
+            ],
+            regUrl: "https://internship.telkom.co.id",
+            calStart: "20250615",
+            calEnd: "20250716",
+          },
+          {
+            id: "gemastik-2025",
+            category: "lomba",
+            categoryLabel: "Lomba",
+            badgeClass: "bg-violet-950/60 text-violet-300",
+            categoryMeta: "Kompetisi Prestasi Nasional",
+            title: "Kontingen Universitas: GEMASTIK XVIII 2025",
+            tagline:
+              "Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi terbesar di Indonesia.",
+            deadline: "2025-08-10",
+            datesLabel: "1 Juli – 10 Agustus 2025",
+            location: "Puspresnas / Tuan Rumah PTN 2025",
+            locationIcon: "emoji_events",
+            eligibility: "Mahasiswa Aktif Terdaftar di PDDIKTI",
+            eligibilityIcon: "school",
+            orgName: "Gemastik XVIII",
+            icon: "military_tech",
+            iconColor: "text-violet-400",
+            glowColor: "rgba(167,139,250,0.5)",
+            bannerGradient:
+              "from-[#4c1d95] via-[#6d28d9] to-surface-container-lowest",
+            badgeAccentColor: "bg-violet-400",
+            aboutText:
+              "GEMASTIK merupakan agenda resmi Puspresnas Kemendikbudristek dengan 11 divisi lomba: Pemrograman, Keamanan Siber, Data Mining, UX Design, Animasi, Smart City, Piranti Cerdas, dan Karya Tulis Ilmiah TIK.",
+            chips: [
+              { icon: "timer", text: "Tenggat 10 Agustus 2025" },
+              { icon: "stars", text: "Medali Prestasi Kemendikbudristek" },
+            ],
+            regUrl: "https://gemastik.kemdikbud.go.id",
+            calStart: "20250701",
+            calEnd: "20250811",
+          },
+        ];
+
+        // State Management
+        let currentCategory = "all";
+        let currentSort = "nearest"; // 'nearest' or 'furthest'
+        let displayedCount = 5; // Initial view shows first 5 cards
+        const STEP_COUNT = 5; // Incremental batch size per click
+
+        // DOM Elements
+        const opportunityContainer = document.getElementById(
+          "opportunity-container",
+        );
+        const emptyNotice = document.getElementById("empty-state-notice");
+        const emptyTitle = document.getElementById("empty-state-title");
+        const emptyDesc = document.getElementById("empty-state-desc");
+        const resetBtn = document.getElementById("reset-filter-btn");
+        const searchInput = document.getElementById("search-input");
+        const filterButtons = document.querySelectorAll(".category-filter-btn");
+        const counterBadge = document.getElementById("active-counter-badge");
+        const loadMoreBtn = document.getElementById("load-more-btn");
+        const loadMoreText = document.getElementById("load-more-text");
+        const loadMoreIcon = document.getElementById("load-more-icon");
+
+        // Sort Dropdown Elements
+        const sortTriggerBtn = document.getElementById("sort-trigger-btn");
+        const sortMenuDropdown = document.getElementById("sort-menu-dropdown");
+        const sortChevronIcon = document.getElementById("sort-chevron-icon");
+        const sortActiveLabel = document.getElementById("sort-active-label");
+        const sortDropdownItems = document.querySelectorAll(
+          ".sort-dropdown-item",
+        );
+
+        // Helper to build Card DOM Element
+        function createCardElement(item) {
+          const article = document.createElement("article");
+          article.className =
+            "opportunity-card relative w-full rounded-2xl bg-surface-container/75 backdrop-blur-xl p-space-lg shadow-xl hover:bg-surface-container/90 transition-all duration-300";
+          article.setAttribute("data-id", item.id);
+          article.setAttribute("data-category", item.category);
+          article.setAttribute("data-deadline", item.deadline);
+          article.setAttribute("data-expanded", "false");
+
+          const calTitle = encodeURIComponent(item.title);
+          const calDetails = encodeURIComponent(item.tagline);
+          const calLocation = encodeURIComponent(item.location);
+          const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${item.calStart}/${item.calEnd}&details=${calDetails}&location=${calLocation}`;
+
+          article.innerHTML = `
+      <div class="card-header flex flex-col sm:flex-row items-start justify-between gap-space-md select-none">
+        <div class="flex flex-col sm:flex-row items-start gap-space-md w-full">
+          <!-- Banner / Thumbnail -->
+          <div class="w-full sm:w-[124px] h-[96px] rounded-xl bg-gradient-to-br ${item.bannerGradient} flex flex-col items-center justify-center shrink-0 relative overflow-hidden shadow-inner">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent"></div>
+            <span class="material-symbols-outlined ${item.iconColor} text-[32px] drop-shadow-[0_0_8px_${item.glowColor}]">${item.icon}</span>
+            <span class="font-label-sm text-label-sm font-bold tracking-tight text-white mt-1 text-center px-1">${item.orgName}</span>
+          </div>
+          <!-- Header Metadata & Title -->
+          <div class="flex flex-col gap-1 w-full min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-label-sm text-label-sm font-semibold px-2.5 py-0.5 rounded-full ${item.badgeClass}">
+                ${item.categoryLabel}
+              </span>
+              <span class="font-label-sm text-label-sm text-outline">• ${item.categoryMeta}</span>
+            </div>
+            <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mt-0.5">${item.title}</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">${item.tagline}</p>
+            <!-- Metadata Icons Row -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 pt-1 font-body-sm text-body-sm text-outline">
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+                <span>${item.datesLabel}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-primary">${item.locationIcon}</span>
+                <span>${item.location}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-primary">${item.eligibilityIcon}</span>
+                <span>${item.eligibility}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Top Right Info Toggle Button -->
+        <button aria-expanded="false" aria-label="Toggle Details" class="info-toggle-btn w-8 h-8 rounded-full bg-surface-container-high/60 text-outline hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-all self-end sm:self-start shrink-0 cursor-pointer">
+          <span class="toggle-icon material-symbols-outlined text-[18px] transition-transform duration-300">info</span>
+        </button>
+      </div>
+      <!-- Collapsible Details Panel (Hidden/Collapsed by default) -->
+      <div class="details-panel-container overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+        <div class="mt-space-md w-full rounded-xl bg-surface-container-lowest/80 backdrop-blur-md p-space-md grid grid-cols-1 gap-space-md">
+          <div class="flex flex-col justify-start">
+            <h3 class="font-label-sm text-label-sm font-semibold text-on-surface/90 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full ${item.badgeAccentColor}"></span>
+              Tentang Kegiatan
+            </h3>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              ${item.aboutText}
+            </p>
+            <div class="flex items-center gap-3 mt-4 pt-2 flex-wrap">
+              ${item.chips
+                .map(
+                  (chip) => `
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-variant/40 text-on-surface-variant font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">${chip.icon}</span>
+                  <span>${chip.text}</span>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Action Buttons -->
+      <div class="mt-space-md flex items-center justify-end gap-3">
+        <a aria-label="Notify" class="w-10 h-10 rounded-lg bg-surface-container-high/90 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shadow-sm transition-all" href="${gcalUrl}" rel="noopener noreferrer" target="_blank" title="Simpan ke Google Calendar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </a>
+        <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold shadow-md transition-all" href="${item.regUrl}" rel="noopener noreferrer" target="_blank">
+          <span>Register</span>
+          <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+        </a>
+      </div>
+    `;
+
+          // Attach Info Button Accordion listener
+          const toggleBtn = article.querySelector(".info-toggle-btn");
+          const panel = article.querySelector(".details-panel-container");
+
+          toggleBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isExpanded = article.getAttribute("data-expanded") === "true";
+
+            if (isExpanded) {
+              article.setAttribute("data-expanded", "false");
+              toggleBtn.setAttribute("aria-expanded", "false");
+              toggleBtn.classList.remove("bg-primary/20", "text-primary");
+              toggleBtn.classList.add(
+                "bg-surface-container-high/60",
+                "text-outline",
+              );
+              panel.style.maxHeight = "0px";
+              panel.classList.remove("opacity-100");
+              panel.classList.add("opacity-0");
+            } else {
+              article.setAttribute("data-expanded", "true");
+              toggleBtn.setAttribute("aria-expanded", "true");
+              toggleBtn.classList.add("bg-primary/20", "text-primary");
+              toggleBtn.classList.remove(
+                "bg-surface-container-high/60",
+                "text-outline",
+              );
+              panel.style.maxHeight = panel.scrollHeight + 80 + "px";
+              panel.classList.remove("opacity-0");
+              panel.classList.add("opacity-100");
+            }
+          });
+
+          return article;
+        }
+
+        // Check if an opportunity deadline has not yet passed compared to today
+        function isNotExpired(deadlineStr) {
+          if (!deadlineStr) return true;
+          const todayStart = new Date();
+          todayStart.setHours(0, 0, 0, 0);
+          const deadlineDate = new Date(deadlineStr + "T00:00:00");
+          return deadlineDate >= todayStart;
+        }
+
+        // Get filtered and sorted list of active (non-expired) items
+        function getFilteredAndSortedData() {
+          const query = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
+
+          let list = OPPORTUNITY_DATA.filter((item) => {
+            if (!isNotExpired(item.deadline)) return false;
+            const matchCat =
+              currentCategory === "all" || item.category === currentCategory;
+            const matchSearch =
+              !query ||
+              item.title.toLowerCase().includes(query) ||
+              item.tagline.toLowerCase().includes(query) ||
+              item.orgName.toLowerCase().includes(query) ||
+              item.aboutText.toLowerCase().includes(query);
+            return matchCat && matchSearch;
+          });
+
+          list.sort((a, b) => {
+            const timeA = new Date(a.deadline).getTime();
+            const timeB = new Date(b.deadline).getTime();
+            return currentSort === "nearest" ? timeA - timeB : timeB - timeA;
+          });
+
+          return list;
+        }
+
+        // Main Render Function
+        function renderCards(resetPagination = false) {
+          const list = getFilteredAndSortedData();
+          const totalMatches = list.length;
+
+          if (resetPagination) {
+            displayedCount = 5;
+          }
+
+          // Update Counter Badge value directly
+          if (counterBadge) {
+            counterBadge.textContent = totalMatches;
+          }
+
+          // Handle Empty State
+          if (totalMatches === 0) {
+            // Remove all existing cards
+            const currentCards =
+              opportunityContainer.querySelectorAll(".opportunity-card");
+            currentCards.forEach((c) => c.remove());
+
+            emptyNotice.classList.remove("hidden");
+            emptyNotice.classList.add("flex");
+            const query = searchInput ? searchInput.value.trim() : "";
+            if (query) {
+              emptyTitle.textContent = "Tidak ada kegiatan yang cocok";
+              emptyDesc.textContent = `Tidak ada kegiatan yang cocok dengan kata kunci "${query}". Coba gunakan kata kunci lain atau bersihkan pencarian.`;
+            } else {
+              emptyTitle.textContent = "Belum ada kegiatan untuk kategori ini";
+              emptyDesc.textContent =
+                "Peluang baru sedang dikurasi oleh tim. Coba periksa kembali kategori lainnya atau kembali ke opsi Semua.";
+            }
+            // Hide Load More button
+            if (loadMoreBtn) loadMoreBtn.style.display = "none";
+            return;
+          } else {
+            emptyNotice.classList.add("hidden");
+            emptyNotice.classList.remove("flex");
+          }
+
+          // Determine how many items to display
+          const effectiveDisplayCount = Math.min(displayedCount, totalMatches);
+          const visibleItems = list.slice(0, effectiveDisplayCount);
+
+          // Remove existing cards
+          const currentCards =
+            opportunityContainer.querySelectorAll(".opportunity-card");
+          currentCards.forEach((c) => c.remove());
+
+          // Render cards and insert before emptyNotice
+          visibleItems.forEach((item) => {
+            const cardEl = createCardElement(item);
+            opportunityContainer.insertBefore(cardEl, emptyNotice);
+          });
+
+          // Handle "Muat lebih banyak" Button Logic strictly adhering to rules:
+          if (loadMoreBtn) {
+            if (totalMatches <= 5) {
+              loadMoreBtn.style.display = "none";
+            } else {
+              loadMoreBtn.style.display = "flex";
+              const remaining = totalMatches - effectiveDisplayCount;
+
+              if (remaining > 0) {
+                loadMoreText.textContent = `Muat lebih banyak (${remaining} lagi)`;
+                loadMoreIcon.textContent = "arrow_downward";
+              } else {
+                loadMoreText.textContent = "Sembunyikan";
+                loadMoreIcon.textContent = "arrow_upward";
+              }
+            }
+          }
+        }
+
+        // "Muat Lebih Banyak" / "Sembunyikan" Click Event Listener
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const list = getFilteredAndSortedData();
+            const totalMatches = list.length;
+
+            if (displayedCount >= totalMatches) {
+              // Mode: "Sembunyikan ↑" clicked -> Collapse back to 5
+              displayedCount = 5;
+              renderCards(false);
+
+              // Smooth scroll back to top of cards
+              opportunityContainer.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            } else {
+              // Mode: "Muat lebih banyak ↓" clicked -> Add 5 more
+              displayedCount += STEP_COUNT;
+              renderCards(false);
+            }
+          });
+        }
+
+        // Category Filter Chips
+        const activeFilterClasses = [
+          "bg-primary-container",
+          "text-on-primary-container",
+          "shadow-md",
+        ];
+        const inactiveFilterClasses = [
+          "bg-surface-container/60",
+          "hover:bg-surface-container-high/80",
+          "text-on-surface-variant",
+          "hover:text-on-surface",
+        ];
+
+        function updateFilterUI() {
+          filterButtons.forEach((btn) => {
+            const filterValue = btn.getAttribute("data-filter");
+            if (filterValue === currentCategory) {
+              btn.classList.remove(...inactiveFilterClasses);
+              btn.classList.add(...activeFilterClasses);
+            } else {
+              btn.classList.remove(...activeFilterClasses);
+              btn.classList.add(...inactiveFilterClasses);
+            }
+          });
+        }
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentCategory = btn.getAttribute("data-filter") || "all";
+            updateFilterUI();
+            renderCards(true); // reset displayedCount to 5 on category change
+          });
+        });
+
+        // Search Input Listener
+        if (searchInput) {
+          searchInput.addEventListener("input", () => {
+            renderCards(true); // reset displayedCount to 5 on new search
+          });
+
+          // Shortcut: ⌘K or Ctrl+K to focus search input
+          document.addEventListener("keydown", (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+              e.preventDefault();
+              searchInput.focus();
+            }
+          });
+        }
+
+        // Reset Filter Button
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            currentCategory = "all";
+            if (searchInput) searchInput.value = "";
+            updateFilterUI();
+            renderCards(true);
+          });
+        }
+
+        // Interactive Sort Dropdown Logic
+        function openSortDropdown() {
+          sortMenuDropdown.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            sortMenuDropdown.classList.remove("opacity-0", "scale-95");
+            sortMenuDropdown.classList.add("opacity-100", "scale-100");
+            sortChevronIcon.classList.add("rotate-180");
+            sortTriggerBtn.setAttribute("aria-expanded", "true");
+          });
+        }
+
+        function closeSortDropdown() {
+          sortMenuDropdown.classList.remove("opacity-100", "scale-100");
+          sortMenuDropdown.classList.add("opacity-0", "scale-95");
+          sortChevronIcon.classList.remove("rotate-180");
+          sortTriggerBtn.setAttribute("aria-expanded", "false");
+          setTimeout(() => {
+            sortMenuDropdown.classList.add("hidden");
+          }, 200);
+        }
+
+        if (sortTriggerBtn && sortMenuDropdown) {
+          sortTriggerBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isExpanded =
+              sortTriggerBtn.getAttribute("aria-expanded") === "true";
+            if (isExpanded) {
+              closeSortDropdown();
+            } else {
+              openSortDropdown();
+            }
+          });
+
+          document.addEventListener("click", (e) => {
+            if (
+              !sortMenuDropdown.contains(e.target) &&
+              !sortTriggerBtn.contains(e.target)
+            ) {
+              if (sortTriggerBtn.getAttribute("aria-expanded") === "true") {
+                closeSortDropdown();
+              }
+            }
+          });
+
+          sortDropdownItems.forEach((item) => {
+            item.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const selectedSort = item.getAttribute("data-sort");
+              const sortText = item
+                .querySelector("span:first-child")
+                .textContent.trim();
+
+              currentSort = selectedSort;
+              if (sortActiveLabel) {
+                sortActiveLabel.textContent = sortText;
+              }
+
+              sortDropdownItems.forEach((otherItem) => {
+                const checkIcon = otherItem.querySelector(".check-icon");
+                if (otherItem === item) {
+                  otherItem.classList.add("active-sort");
+                  otherItem.classList.remove("text-on-surface-variant");
+                  otherItem.classList.add("text-on-surface");
+                  if (checkIcon) checkIcon.classList.remove("hidden");
+                } else {
+                  otherItem.classList.remove("active-sort");
+                  otherItem.classList.add("text-on-surface-variant");
+                  if (checkIcon) checkIcon.classList.add("hidden");
+                }
+              });
+
+              renderCards(false); // keep current count but sort list
+              closeSortDropdown();
+            });
+          });
+        }
+
+        // Initial Card Render on Page Load (Loads first 5 items)
+        renderCards(true);
+      });
+    </script>
+  </body>
+</html>
