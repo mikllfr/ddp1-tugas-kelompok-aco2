@@ -1,17 +1,5 @@
 # AktifYuk – versi Streamlit
 
-Konversi dari `AktifYuk_UI_new.html` (Tailwind + vanilla JS) ke Streamlit, dipecah per komponen.
-
-## Menjalankan
-
-```bash
-python -m venv .venv && source .venv/bin/activate   # opsional
-pip install -r requirements.txt                      # streamlit>=1.40
-streamlit run app.py
-```
-
-Tes logika (tanpa Streamlit): `python -m unittest discover -s tests -t .`
-
 ## Struktur
 
 | Path | Fungsi |
@@ -21,7 +9,7 @@ Tes logika (tanpa Streamlit): `python -m unittest discover -s tests -t .`
 | `core/models.py` | Dataclass `Opportunity`, `Chip`, `Category` |
 | `core/filters.py` | Filter, pencarian, sort, pagination (fungsi murni) |
 | `core/state.py` | Session state + callback |
-| `data/opportunities.py` | 14 data kegiatan |
+| `data/opportunities.py` | Data kegiatan |
 | `components/*.py` | Satu file per bagian UI |
 | `styles/tokens.py` | Warna tema terang/gelap sebagai CSS variable |
 | `styles/*.css` | CSS per area UI |
