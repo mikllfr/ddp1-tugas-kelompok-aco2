@@ -1,0 +1,84 @@
+/* Font: Plus Jakarta Sans & Space Grotesk (teks) + Material Symbols (ikon) */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  user-select: none;
+}
+
+html, body { margin: 0; padding: 0; overscroll-behavior: none; }
+::-webkit-scrollbar { display: none; }
+
+/* ---- Kanvas aplikasi ---------------------------------------------------- */
+.stApp {
+  background: var(--ay-bg) !important;
+  color: var(--ay-text);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Cahaya aurora latar belakang (dua blob tetap di sudut layar) */
+.stApp::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40vw 35vh at 15% 20%, rgba(194, 0, 56, 0.20), transparent),
+    radial-gradient(ellipse 45vw 40vh at 85% 30%, rgba(0, 83, 219, 0.25), transparent),
+    radial-gradient(circle 380px at 140px 140px, var(--ay-glow-1), transparent),
+    radial-gradient(circle 360px at calc(100% - 115px) calc(100% - 275px), var(--ay-glow-2), transparent);
+}
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sembunyikan chrome bawaan Streamlit */
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+#MainMenu,
+footer { display: none !important; }
+
+/* ---- Tata letak --------------------------------------------------------- */
+[data-testid="stMainBlockContainer"],
+.block-container {
+  max-width: 1440px !important;
+  padding: 5rem 0 2.5rem 0 !important;   /* 5rem = tinggi header 80px */
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
+
+.st-key-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 0;
+  gap: 0 !important;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .st-key-page { padding: 1.5rem 1rem 0; }
+}
+
+/* Teks markdown Streamlit tidak boleh menimpa gaya komponen kita */
+.stMarkdown a { text-decoration: none !important; }
+.stMarkdown p { margin: 0; }

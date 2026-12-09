@@ -1,0 +1,111 @@
+/* Judul "Mau ikut apa?" + kotak pencarian */
+.ay-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.ay-hero__title {
+  margin: 0;
+  font: 800 3.5rem/4rem "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ay-text);
+  text-align: center;
+  user-select: none;
+}
+@media (max-width: 640px) {
+  .ay-hero__title { font-size: 2.5rem; line-height: 3rem; }
+}
+/* Ilustrasi megafon (opsional, lihat SHOW_HERO_ILLUSTRATION di core/config.py) */
+.ay-hero__art {
+  position: absolute;
+  top: -1.5rem;
+  right: -6rem;
+  width: 80px; height: 80px;
+  border-radius: 1rem;
+  background: rgba(26, 31, 48, 0.6);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(12deg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  animation: ay-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.ay-hero__art .material-symbols-outlined {
+  font-size: 40px;
+  color: #c3c0ff;
+  filter: drop-shadow(0 0 12px rgba(195, 192, 255, 0.4));
+}
+@keyframes ay-pulse { 50% { opacity: 0.5; } }
+
+/* Kotak pencarian (st.text_input) */
+.st-key-search_box {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Targetkan semua lapisan wrapper input bawaan Streamlit */
+.st-key-search_box [data-testid="stTextInputRootElement"],
+.st-key-search_box [data-baseweb="input"],
+.st-key-search_box [data-baseweb="base-input"] {
+  position: relative;
+  height: 56px !important;
+  min-height: 56px !important;
+  border-radius: 9999px !important;
+  background-color: var(--ay-search-bg, #ffffff) !important;
+  border: 1px solid var(--ay-search-border, rgba(226, 232, 240, 0.8)) !important;
+  box-shadow: var(--ay-search-shadow, 0 10px 25px -5px rgba(15, 23, 42, 0.08)) !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hapus border/background ganda di lapisan dalam */
+.st-key-search_box [data-baseweb="base-input"] {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding-left: 3.25rem !important;
+}
+
+/* Efek glow saat diklik/fokus */
+.st-key-search_box [data-testid="stTextInputRootElement"]:focus-within,
+.st-key-search_box [data-baseweb="input"]:focus-within {
+  border-color: var(--ay-primary, #4f46e5) !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15), var(--ay-search-shadow, 0 10px 25px -5px rgba(15, 23, 42, 0.08)) !important;
+}
+
+/* Ikon kaca pembesar di sebelah kiri */
+.st-key-search_box [data-testid="stTextInputRootElement"]::before {
+  content: "search";
+  position: absolute;
+  left: 1.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Material Symbols Outlined";
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ay-outline, #64748b);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Teks input & placeholder (beri padding-left langsung di elemen input) */
+.st-key-search_box input {
+  height: 100% !important;
+  background: transparent !important;
+  color: var(--ay-text) !important;
+  font: 400 0.9375rem/1.5rem "Plus Jakarta Sans", sans-serif !important;
+  padding-left: 3.35rem !important;
+}
+.st-key-search_box input::placeholder {
+  color: var(--ay-search-placeholder, #64748b) !important;
+  opacity: 1;
+}
+.st-key-search_box [data-testid="InputInstructions"] {
+  display: none !important;
+}
+.st-key-search_box input::placeholder { color: var(--ay-search-placeholder) !important; opacity: 1; }
+.st-key-search_box [data-testid="InputInstructions"] { display: none; }
