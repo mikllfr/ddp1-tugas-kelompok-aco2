@@ -15,7 +15,7 @@ PAGE_SIZE = 5  # jumlah kartu awal sekaligus tambahan per klik
 # Seluruh data contoh bertanggal 2025, jadi dengan True semua kartu akan hilang
 # dan yang tampil hanya empty state. Set True saat data sudah memakai tanggal
 # yang masih berlaku.
-HIDE_EXPIRED = False
+HIDE_EXPIRED = True
 REFERENCE_DATE: date | None = None  # None = pakai date.today()
 
 # --- Filter kategori ---------------------------------------------------------
