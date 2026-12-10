@@ -78,7 +78,7 @@ OPPORTUNITIES: list[Opportunity] = [
         cal_end="20250701",
     ),
     Opportunity(
-        id="CTF-Data-Science-2026",
+        id="CTF-DataScience-2026",
         category="lomba",
         category_label="Lomba",
         category_meta="Batch 2",
