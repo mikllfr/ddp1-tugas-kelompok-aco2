@@ -4,6 +4,7 @@
 ### Sultan Annaba (2606888490) - Sena0987-astro
 ### Yehezkiel Gultom (2606860284) - daunpath
 =======
+### Link web: https://aktif-yuk.streamlit.app
 
 ## Struktur Aplikasi
 
