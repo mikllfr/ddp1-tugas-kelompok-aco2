@@ -43,6 +43,11 @@ def render_card_html(item: Opportunity) -> str:
     chips = "".join(_chip(c.icon, c.text) for c in item.chips)
     banner_vars = f"--g-from:{item.banner_from};--g-via:{item.banner_via};--g-to:{item.banner_to}"
     icon_style = f"color:{item.icon_color};filter:drop-shadow(0 0 8px {item.glow_color})"
+    about_html = (
+        esc(item.about_text)
+        .replace("\n\n", "<br><br>")
+        .replace("\n", "<br>")
+    )
 
     return one_line(
         f"""
@@ -67,7 +72,7 @@ def render_card_html(item: Opportunity) -> str:
             <div class="ay-panel">
               <div class="ay-panel__inner">
                 <div class="ay-panel__title"><span class="ay-panel__dot" style="background:{item.accent_color}"></span>Tentang Kegiatan</div>
-                <p class="ay-panel__text">{esc(item.about_text)}</p>
+                <p class="ay-panel__text">{about_html}</p>
                 <div class="ay-panel__chips">{chips}</div>
               </div>
             </div>

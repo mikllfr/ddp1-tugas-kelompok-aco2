@@ -8,7 +8,6 @@ def esc(value: object) -> str:
     """Escape teks untuk disisipkan ke HTML (isi elemen maupun atribut)."""
     return escape(str(value), quote=True)
 
-
 def one_line(markup: str) -> str:
     """Ratakan HTML multi-baris menjadi satu baris.
 
