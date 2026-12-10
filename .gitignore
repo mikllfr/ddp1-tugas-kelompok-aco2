@@ -16,6 +16,8 @@ env/
 .streamlit/secrets.toml
 
 # Testing and coverage
+__pycache__/
+*.py[cod]
 .pytest_cache/
 .coverage
 coverage.xml
