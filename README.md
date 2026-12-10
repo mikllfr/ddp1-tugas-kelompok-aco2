@@ -20,5 +20,5 @@
 | `styles/*.css` | CSS per area UI |
 | `styles/loader.py` | Menyuntikkan CSS ke Streamlit |
 | `utils/html.py` | Helper HTML (escape, ratakan, encodeURIComponent) |
-| `utils/js.py` | JS kecil: shortcut Cmd/Ctrl+K dan smooth-scroll |
+| `utils/js.py` | JS kecil: smooth-scroll |
 | `tests/test_logic.py` | Unit test |

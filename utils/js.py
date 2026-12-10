@@ -1,8 +1,8 @@
 """Snippet JavaScript kecil lewat iframe tak terlihat (components.iframe).
 
 Iframe ini same-origin dengan halaman Streamlit sehingga bisa mengakses
-``window.parent.document``. Dipakai untuk dua hal yang tidak bisa dilakukan
-Streamlit murni: shortcut Cmd/Ctrl+K dan smooth-scroll.
+``window.parent.document``. Dipakai untuk hal yang tidak bisa dilakukan
+Streamlit murni: smooth-scroll.
 """
 
 import time
