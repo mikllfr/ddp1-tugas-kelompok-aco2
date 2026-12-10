@@ -5,7 +5,7 @@
 ### Yehezkiel Gultom (2606860284) - daunpath
 =======
 
-## Struktur
+## Struktur Aplikasi
 
 | Path | Fungsi |
 |------|--------|
