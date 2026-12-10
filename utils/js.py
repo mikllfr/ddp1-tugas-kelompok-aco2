@@ -11,7 +11,7 @@ import streamlit as st
 
 def _run(script: str) -> None:
     # Komentar waktu membuat isi iframe selalu unik sehingga skrip dieksekusi ulang
-    st.iframe(f"<script>{script}\n// {time.time()}</script>", height=0)
+    st.iframe(f"<script>{script}\n// {time.time()}</script>", height=1)
 
 
 def inject_search_shortcut() -> None:
