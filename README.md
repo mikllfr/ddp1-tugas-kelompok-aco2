@@ -1,16 +1,9 @@
-# AktifYuk – versi Streamlit
-
-Konversi dari `AktifYuk_UI_new.html` (Tailwind + vanilla JS) ke Streamlit, dipecah per komponen.
-
-## Menjalankan
-
-```bash
-python -m venv .venv && source .venv/bin/activate   # opsional
-pip install -r requirements.txt                      # streamlit>=1.40
-streamlit run app.py
-```
-
-Tes logika (tanpa Streamlit): `python -m unittest discover -s tests -t .`
+# AktifYuk
+### Oleh :
+### Mikail Farras Fairuzzabad (2606805941)
+### Sultan Annaba (2606888490)
+### Yehezkiel Gultom (2606860284) 
+=======
 
 ## Struktur
 
