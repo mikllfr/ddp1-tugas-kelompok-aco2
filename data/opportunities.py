@@ -274,7 +274,7 @@ OPPORTUNITIES: list[Opportunity] = [
         category_label="Lomba",
         category_meta="Tech Competition",
         title="Tech League 2026 – GDGoC IPB",
-        tagline="Wujudkan ide inovatifmu melalui kompetisi teknologi tingkat nasional dari GDGOC IPB.\nPilihan kategori:\n - UI/UX Design\n - Business Plan\n - Software Development",
+        tagline="Ajang kompetisi teknologi tingkat nasional yang diselenggarakan oleh GDGoC IPB dengan berbagai cabang lomba.",
         deadline=date(2027, 1, 4),
         dates_label="10 Desember 2026 – 4 Januari 2027",
         location="Online Competition & Offline Awarding",
@@ -291,7 +291,7 @@ OPPORTUNITIES: list[Opportunity] = [
         badge_bg="rgba(4, 47, 46, 0.6)",
         badge_text="#5eead4",
         accent_color="#2dd4bf",
-        about_text="Ajang kompetisi teknologi tingkat nasional yang diselenggarakan oleh GDGoC IPB dengan berbagai cabang lomba.",
+        about_text="Wujudkan ide inovatifmu melalui kompetisi teknologi tingkat nasional dari GDGOC IPB.\nPilihan kategori:\n - UI/UX Design\n - Business Plan\n - Software Development",
         chips=(
             Chip(icon="timer", text="Tenggat 4 Januari 2027"),
         ),
