@@ -1,8 +1,8 @@
 # AktifYuk
 ### Oleh :
-### Mikail Farras Fairuzzabad (2606805941)
-### Sultan Annaba (2606888490)
-### Yehezkiel Gultom (2606860284) 
+### Mikail Farras Fairuzzabad (2606805941) - mikllfr
+### Sultan Annaba (2606888490) - daunpath
+### Yehezkiel Gultom (2606860284) - Sena0987-astro
 =======
 
 ## Struktur
