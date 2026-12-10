@@ -46,13 +46,6 @@
   margin: 0;
 }
 .ay-logo { display: flex; align-items: center; gap: 1rem; }
-.ay-logo__mark {
-  width: 36px; height: 36px;
-  border-radius: 0.75rem;
-  background: linear-gradient(to top right, #0053db, #c3c0ff);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 20px rgba(79, 70, 229, 0.35);
-}
 .ay-logo__mark::after {
   content: "";
   width: 16px; height: 16px;
