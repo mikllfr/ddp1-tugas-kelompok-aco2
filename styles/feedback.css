@@ -1,0 +1,73 @@
+/* ---- Empty state -------------------------------------------------------- */
+.st-key-empty_state {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0 !important;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  background: var(--ay-empty-bg);
+  border: 1px solid var(--ay-empty-border);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.ay-empty { display: flex; flex-direction: column; align-items: center; }
+.ay-empty__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  background: var(--ay-empty-icon-bg);
+  color: var(--ay-outline);
+}
+.ay-empty__icon .material-symbols-outlined { font-size: 32px; }
+.ay-empty__title {
+  margin-bottom: 0.25rem;
+  font: 600 1.25rem/1.75rem "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ay-text);
+}
+.ay-empty__desc {
+  margin: 0;
+  max-width: 28rem;
+  font: 400 0.9375rem/1.5rem "Plus Jakarta Sans", sans-serif;
+  color: var(--ay-text-variant);
+}
+.st-key-reset_filters { margin-top: 1rem; }
+.st-key-reset_filters button {
+  border-radius: 9999px !important;
+  padding: 0.5rem 1rem !important;
+  background: var(--ay-reset-bg) !important;
+  color: var(--ay-reset-text) !important;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+.st-key-reset_filters button:hover { background: var(--ay-reset-hover-bg) !important; }
+.st-key-reset_filters button p {
+  font: 500 0.75rem/1rem "Space Grotesk", sans-serif !important;
+  letter-spacing: 0.04em;
+  color: inherit !important;
+}
+
+/* ---- Tombol "Muat lebih banyak" / "Sembunyikan" -------------------------- */
+.st-key-load_more { margin-top: 1.5rem; display: flex; justify-content: center; width: 100%; }
+.st-key-load_more button {
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.75rem !important;
+  background: var(--ay-more-bg) !important;
+  border: 1px solid var(--ay-more-border) !important;
+  color: var(--ay-more-text) !important;
+  box-shadow: var(--ay-more-shadow);
+  transition: all 0.2s ease;
+}
+.st-key-load_more button:hover {
+  background: var(--ay-more-hover-bg) !important;
+  border-color: var(--ay-more-hover-border) !important;
+  color: var(--ay-more-hover-text) !important;
+}
+.st-key-load_more button p {
+  font: 600 0.6875rem/0.875rem "Space Grotesk", sans-serif !important;
+  letter-spacing: 0.06em;
+  color: inherit !important;
+}

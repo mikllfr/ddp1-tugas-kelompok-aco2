@@ -1,0 +1,215 @@
+/* ---- Chip kategori (st.pills) ------------------------------------------ */
+.st-key-category_filter { margin-top: 1.5rem; width: 100%; }
+.st-key-category_filter [data-testid="stButtonGroup"] {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}.st-key-category_filter {
+  margin-top: 1.5rem;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+.st-key-category_filter [data-testid="stPills"],
+.st-key-category_filter [data-testid="stButtonGroup"] {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.st-key-category_filter button {
+  flex-shrink: 0;
+  border-radius: 9999px !important;
+  padding: 0.5rem 1rem !important;
+  background: var(--ay-chip-bg) !important;
+  border: 1px solid var(--ay-chip-border) !important;
+  color: var(--ay-chip-text) !important;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+.st-key-category_filter button p,
+.st-key-category_filter button [data-testid="stMarkdownContainer"] {
+  font: 500 0.75rem/1rem "Space Grotesk", sans-serif !important;
+  letter-spacing: 0.04em;
+  color: inherit !important;
+  margin: 0;
+}
+.st-key-category_filter button:hover {
+  background: var(--ay-chip-hover-bg) !important;
+  color: var(--ay-chip-hover-text) !important;
+}
+.st-key-category_filter button[data-testid="stBaseButton-pillsActive"],
+.st-key-category_filter button[kind="pillsActive"],
+.st-key-category_filter button[aria-pressed="true"],
+.st-key-category_filter button[aria-checked="true"],
+.st-key-category_filter button[data-active="true"] {
+  background: var(--ay-chip-active-bg, #4f46e5) !important;
+  color: var(--ay-chip-active-text, #ffffff) !important;
+  border-color: var(--ay-chip-active-border, #4f46e5) !important;
+  box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.35) !important;
+}
+
+.st-key-category_filter button[data-testid="stBaseButton-pillsActive"]:hover,
+.st-key-category_filter button[kind="pillsActive"]:hover,
+.st-key-category_filter button[aria-pressed="true"]:hover,
+.st-key-category_filter button[aria-checked="true"]:hover,
+.st-key-category_filter button[data-active="true"]:hover {
+  background: var(--ay-chip-active-bg, #4f46e5) !important;
+  color: var(--ay-chip-active-text, #ffffff) !important;
+  border-color: var(--ay-chip-active-border, #4f46e5) !important;
+}
+
+.st-key-category_filter button[data-testid="stBaseButton-pillsActive"] *,
+.st-key-category_filter button[kind="pillsActive"] *,
+.st-key-category_filter button[aria-pressed="true"] *,
+.st-key-category_filter button[aria-checked="true"] *,
+.st-key-category_filter button[data-active="true"] * {
+  color: var(--ay-chip-active-text, #ffffff) !important;
+}
+@media (max-width: 640px) {
+  .st-key-category_filter [data-testid="stButtonGroup"] { justify-content: flex-start; }
+}
+
+/* ---- Bar status: jumlah pendaftaran + urutan ---------------------------- */
+.st-key-status_bar { margin-top: 2.5rem; padding-bottom: 0.5rem; width: 100%; }
+.ay-status { display: flex; align-items: center; gap: 0.5rem; }
+.ay-status__dot {
+  width: 8px; height: 8px;
+  border-radius: 9999px;
+  background: #c3c0ff;
+  animation: ay-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ay-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+.ay-status__label {
+  font: 600 0.6875rem/0.875rem "Space Grotesk", sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--ay-text-variant);
+}
+.ay-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font: 700 0.6875rem/0.875rem "Space Grotesk", sans-serif;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  background: var(--ay-badge-bg);
+  color: var(--ay-badge-text);
+  border: 1px solid var(--ay-badge-border);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dropdown urutan (st.popover) */
+/* Paksa wadah sort_menu memenuhi lebar kolom/barisnya dan rata kanan */
+.st-key-sort_menu,
+.st-key-sort_menu > div,
+.st-key-sort_menu [data-testid="stVerticalBlock"],
+.st-key-sort_menu [data-testid="stElementContainer"],
+.st-key-sort_menu [data-testid="stPopover"] {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+
+.st-key-sort_menu [data-testid="stPopover"] > div {
+  width: fit-content !important;
+}
+
+.st-key-sort_menu [data-testid="stPopover"] button {
+  border-radius: 0.75rem !important;
+  padding: 0.375rem 0.75rem !important;
+  min-height: 0 !important;
+  margin-right: 0 !important;
+  background: var(--ay-sort-bg) !important;
+  border: 1px solid var(--ay-sort-border) !important;
+  color: var(--ay-sort-active) !important;
+  box-shadow: var(--ay-sort-shadow);
+  transition: all 0.2s ease;
+}
+.st-key-sort_menu [data-testid="stPopover"] button:hover {
+  background: var(--ay-sort-hover-bg) !important;
+  border-color: var(--ay-sort-hover-border) !important;
+}
+.st-key-sort_menu [data-testid="stPopover"] button p {
+  font: 600 0.6875rem/0.875rem "Space Grotesk", sans-serif !important;
+  letter-spacing: 0.06em;
+  color: var(--ay-sort-active) !important;
+}
+
+/* Isi popover: paksa setiap item/tombol selebar 100% agar hover penuh */
+[data-testid="stPopoverBody"] {
+  min-width: 13rem;
+  padding: 0.375rem 0 !important;
+  border-radius: 0.75rem !important;
+  background: var(--ay-menu-bg) !important;
+  border: 1px solid var(--ay-menu-border) !important;
+  box-shadow: var(--ay-menu-shadow) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+[data-testid="stPopoverBody"] [data-testid="stVerticalBlock"] {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}
+[data-testid="stPopoverBody"] [data-testid="stElementContainer"],
+[data-testid="stPopoverBody"] .stButton {
+  width: 100% !important;
+}
+[data-testid="stPopoverBody"] button {
+  width: 100% !important;
+  min-width: 100% !important;
+  padding: 0.55rem 0.95rem !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ay-menu-text) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Wadah utama di dalam tombol dibuat flex penuh kiri-kanan */
+[data-testid="stPopoverBody"] button > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 0.75rem !important;
+}
+
+/* Jika ada wrapper lapis kedua di dalam button > div */
+[data-testid="stPopoverBody"] button > div > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+/* Teks opsi rata kiri */
+[data-testid="stPopoverBody"] button p {
+  font: 500 0.8125rem/1.25rem "Plus Jakarta Sans", sans-serif !important;
+  text-align: left !important;
+  margin: 0 auto 0 0 !important;
+  color: inherit !important;
+}
+
+/* Elemen ikon (selain <p>) didorong ke kanan */
+[data-testid="stPopoverBody"] button span:not(:has(p)):last-child,
+[data-testid="stPopoverBody"] button svg:last-child,
+[data-testid="stPopoverBody"] button [class*="icon"] {
+  order: 2 !important;
+  margin-left: auto !important;
+  color: var(--ay-sort-check, #818cf8) !important;
+}
+
+[data-testid="stPopoverBody"] button:hover {
+  background: var(--ay-menu-hover-bg) !important;
+  color: var(--ay-menu-hover-text) !important;
+}
